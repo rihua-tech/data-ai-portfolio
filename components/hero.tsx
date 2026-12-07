@@ -1,8 +1,8 @@
 import Image from "next/image"
-import { ArrowDown, FileText, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
+import { ResumeMenu } from "@/components/resume-menu"
 import { Button } from "@/components/ui/button"
 
-const RESUME_URL = "/Rihua_Van_Steenburgh_Resume.pdf"
 const LINKEDIN_URL = "https://www.linkedin.com/in/rihua/"
 const EMAIL_ADDRESS = "rihuavan@gmail.com"
 const EMAIL_SUBJECT = "Data Scientist Opportunity"
@@ -46,12 +46,7 @@ export function Hero() {
                 View Projects
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-                <FileText className="size-4" aria-hidden="true" />
-                Resume
-              </a>
-            </Button>
+            <ResumeMenu />
             <Button asChild variant="outline" size="lg">
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                 <Linkedin className="size-4" aria-hidden="true" />
