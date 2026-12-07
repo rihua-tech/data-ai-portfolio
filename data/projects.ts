@@ -1,6 +1,8 @@
 export type ProjectCategory = "DE" | "AIDE" | "MLAI" | "DA" | "DS"
 export type ProjectActionKey =
   | "caseStudy"
+  | "decisionBrief"
+  | "report"
   | "repo"
   | "data"
   | "architecture"
@@ -15,6 +17,7 @@ export type ProjectActionKey =
 export interface PortfolioProject {
   category: ProjectCategory
   homepageFeatured?: boolean
+  featuredOrder?: number
   featuredLabel?: string
   topLabel?: string
   liveLabel?: string
@@ -26,6 +29,7 @@ export interface PortfolioProject {
   imageFit?: "cover" | "contain"
   imageAspect?: "4:3"
   caseStudyUrl?: string
+  decisionBriefUrl?: string
   reportUrl?: string
   repoUrl?: string
   dataUrl?: string
@@ -38,9 +42,14 @@ export interface PortfolioProject {
   liveUrl?: string
   stack: string[]
   highlights: string[]
+  featuredMetrics?: {
+    results: { value: string; label: string; context?: string }[]
+    context?: string
+  }
   homepageHighlightLimit?: number
   showHighlights?: boolean
   cardActions?: ProjectActionKey[]
+  primaryCardAction?: ProjectActionKey
 }
 
 export const projects: PortfolioProject[] = [
@@ -112,53 +121,90 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
+    category: "DS",
+    homepageFeatured: true,
+    featuredOrder: 1,
+    topLabel: "Regression & Time Series Forecasting",
+    title: "Seattle Building Permit Analytics",
+    subtitle:
+      "Analyzed 194,564 historical Seattle permit records to model processing times and forecast weekly application volume using feature engineering and chronological validation.",
+    image: "/projects/featured-covers/seattle-permit-processing-actual-vs-predicted.svg",
+    imageAlt:
+      "Historical actual versus XGBoost-predicted median permit processing days on the retrospective 2024 H2 holdout: New (n=473), 190.0 vs 222.3; Change of Use (n=9), 88.0 vs 50.3; Addition/Alteration (n=1,868), 40.0 vs 35.7; Tenant Improvement (n=78), 34.0 vs 30.9; Temporary (n=30), 15.0 vs 45.7. The Change of Use and Temporary samples provide limited evidence.",
+    imageFit: "contain",
+    repoUrl: "https://github.com/rihua-tech/permit-processing-analytics",
+    caseStudyUrl: "/projects/seattle-building-permit-analytics",
+    decisionBriefUrl:
+      "https://github.com/rihua-tech/permit-processing-analytics/blob/main/reports/decision_brief.pdf",
+    stack: [
+      "Python",
+      "scikit-learn",
+      "XGBoost",
+      "Regression",
+      "Time Series Forecasting",
+      "Temporal Validation",
+    ],
+    highlights: [
+      "XGBoost achieved 14.0% lower MAE than the permit-type median on the retrospective 2024 H2 holdout.",
+      "Weekly XGBoost forecasting achieved 25.7% lower MAE than Seasonal Naive across the 52-week historical 2025 backtest.",
+    ],
+    featuredMetrics: {
+      results: [
+        { value: "14.0%", label: "Lower processing-time MAE", context: "Permit-type median baseline · retrospective 2024 H2 holdout" },
+        { value: "25.7%", label: "Lower weekly forecast MAE", context: "Seasonal naive baseline · 52-week historical 2025 backtest" },
+      ],
+    },
+    cardActions: ["caseStudy", "repo", "decisionBrief"],
+  },
+  {
     category: "MLAI",
     homepageFeatured: true,
-    topLabel: "ML / NLP / MODEL EVALUATION",
-    status: "COMPLETED V1–V2 STUDY",
+    featuredOrder: 4,
+    topLabel: "Machine Learning & NLP",
     title: "Financial Complaint Auto-Routing with NLP",
     subtitle:
-      "Leakage-safe machine learning and NLP study for eight-class CFPB complaint classification, comparing a locked TF-IDF + Linear SVM benchmark with a frozen DistilBERT challenger and human-in-the-loop routing.",
-    image: "/projects/financial-complaint-nlp-routing-architecture-v3.jpg",
+      "Leakage-safe NLP classification comparing Linear SVM and DistilBERT on eight CFPB complaint categories to inform routing decisions with human review.",
+    image: "/projects/featured-covers/financial-complaint-routing-workflow.svg",
     imageAlt:
-      "Financial Complaint Auto-Routing NLP workflow showing leakage-safe preparation, TF-IDF and DistilBERT evaluation, selective routing, and retrospective validation.",
+      "Offline human-in-the-loop evaluation: an NLP model classifies complaints, then a score and margin check sends eligible cases to an auto-route recommendation and uncertain cases to human review.",
     imageFit: "contain",
-    imageAspect: "4:3",
     repoUrl:
       "https://github.com/rihua-tech/financial-complaint-auto-routing-nlp",
     caseStudyUrl: "/projects/financial-complaint-auto-routing-nlp",
     reportUrl:
-      "https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/Financial_Complaint_Auto_Routing_NLP_Project_Report.pdf",
+      "https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/Complaint_Routing_NLP_Report.pdf",
     architectureUrl:
       "https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/assets/architecture-overview.png",
     stack: [
       "Python",
       "scikit-learn",
-      "TF-IDF",
-      "Linear SVM",
       "PyTorch",
       "DistilBERT",
-      "Model Evaluation",
+      "Linear SVM",
     ],
     highlights: [
       "Identified and remediated 39.39% normalized-text leakage in the original test split; corrected group-aware development/final-test splits achieved zero normalized-text overlap.",
       "On the shared 2024 benchmark, the frozen DistilBERT challenger increased Macro F1 from 0.7671 to 0.7949; both frozen models were later compared on a 30,156-row retrospective 2025 cohort.",
     ],
-    homepageHighlightLimit: 2,
-    showHighlights: true,
-    cardActions: ["repo", "caseStudy", "architecture"],
+    featuredMetrics: {
+      results: [
+        { value: "0.767 → 0.795", label: "Macro F1", context: "Linear SVM to DistilBERT · shared 2024 benchmark" },
+        { value: "39.4% → 0%", label: "Normalized-text leakage", context: "Original split corrected through group-aware evaluation" },
+      ],
+    },
+    cardActions: ["caseStudy", "repo", "report"],
   },
   {
     category: "AIDE",
     homepageFeatured: true,
-    topLabel: "APPLIED AI / RAG / RETRIEVAL EVALUATION",
-    status: "HOSTED PORTFOLIO DEMO",
-    title: "CivicLens RAG — NYC 311 Operations Copilot",
+    featuredOrder: 2,
+    topLabel: "Applied AI & RAG",
+    title: "CivicLens RAG Operations Copilot",
     subtitle:
-      "Hosted portfolio RAG application for grounded NYC 311 documentation Q&A with semantic + full-text retrieval, validated citations, explicit abstention handling, and bounded analytics.",
-    image: "/projects/civiclens-rag-nyc311-hosted-v2.jpg",
+      "Deployed an NYC 311 RAG copilot with hybrid retrieval, validated citations, and bounded analytics workflows that can run through optional LangGraph orchestration.",
+    image: "/projects/featured-covers/civiclens-rag-architecture-simplified.svg",
     imageAlt:
-      "CivicLens hybrid RAG workflow showing NYC 311 document ingestion, pgvector retrieval, cited answers, Next.js UI, analytics routing, and local evaluation.",
+      "Simplified grounded RAG workflow: query, hybrid retrieval over NYC 311 sources, LLM, citation validation, and cited answer. Safe abstention applies when evidence is insufficient.",
     imageFit: "contain",
     repoUrl: "https://github.com/rihua-tech/civiclens-rag-nyc311",
     caseStudyUrl: "/projects/civiclens-rag-nyc311",
@@ -169,21 +215,62 @@ export const projects: PortfolioProject[] = [
     screenshotsUrl:
       "https://github.com/rihua-tech/civiclens-rag-nyc311/tree/main/docs/screenshots",
     stack: [
-      "Python",
-      "Hybrid Retrieval",
-      "RRF",
-      "PostgreSQL",
-      "pgvector",
+      "OpenAI API",
+      "LangGraph",
       "FastAPI",
-      "Retrieval Evaluation",
+      "pgvector",
+      "Next.js",
     ],
     highlights: [
       "Combined semantic search and PostgreSQL full-text retrieval with deterministic Reciprocal Rank Fusion (RRF) over curated NYC 311 knowledge.",
       "In the approved real-local evaluation, hybrid retrieval reached 83.9% Recall@5 and 92.9% expected-source retrieval across 14 retrieval-eligible questions.",
     ],
-    homepageHighlightLimit: 2,
-    showHighlights: true,
-    cardActions: ["live", "caseStudy", "repo", "architecture"],
+    featuredMetrics: {
+      results: [
+        { value: "83.9%", label: "Recall@5 (n=14)" },
+        { value: "100% (6/6)", label: "Abstention recall" },
+      ],
+      context: "November 2026 local Hybrid + OpenAI benchmark · 24 questions: 14 retrieval · 4 analytics · 6 abstention",
+    },
+    cardActions: ["live", "caseStudy", "repo"],
+    primaryCardAction: "live",
+  },
+  {
+    category: "DS",
+    homepageFeatured: true,
+    featuredOrder: 3,
+    topLabel: "Experimentation & Causal Inference",
+    title: "Hillstrom Marketing A/B/n Testing",
+    subtitle:
+      "Historical randomized marketing experiment with 64,000 customers, statistical inference, and campaign economics to assess how two promotional emails affected purchase conversion.",
+    image: "/projects/featured-covers/hillstrom-primary-conversion-effects.svg",
+    imageAlt:
+      "Forest plot of purchase conversion lift versus no-email Control with individual 95% Newcombe intervals: Men's email +0.68 percentage points [+0.50, +0.86]; Women's email +0.31 percentage points [+0.15, +0.47]; Holm-adjusted p below 0.001 for both.",
+    imageFit: "contain",
+    repoUrl: "https://github.com/rihua-tech/hillstrom-ab-testing",
+    caseStudyUrl: "/projects/hillstrom-marketing-ab-testing",
+    decisionBriefUrl:
+      "https://github.com/rihua-tech/hillstrom-ab-testing/blob/main/business-decision-brief.pdf",
+    stack: [
+      "Python",
+      "SQL",
+      "A/B Testing",
+      "Causal Inference",
+      "Holm Correction",
+      "Monte Carlo",
+    ],
+    highlights: [
+      "64,000 customers across three randomized arms; Mens and Womens email increased conversion by 0.6805 and 0.3111 percentage points versus Control.",
+      "Six simulation scenarios used 2,000 repetitions each; measured treatment effects remain distinct from hypothetical contribution and break-even scenarios.",
+    ],
+    featuredMetrics: {
+      results: [
+        { value: "+0.68 pp", label: "Men’s email conversion lift" },
+        { value: "+0.31 pp", label: "Women’s email conversion lift" },
+      ],
+      context: "Percentage-point lift vs. no-email control · Holm-adjusted tests",
+    },
+    cardActions: ["caseStudy", "repo", "decisionBrief"],
   },
   {
     category: "DS",

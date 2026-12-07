@@ -9,44 +9,42 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/rihua/"
 
 export function ContactSection() {
   return (
-    <Section id="contact" title="Contact">
-      <div className="mx-auto max-w-xl text-center">
-        <p className="mb-8 text-pretty text-body-foreground">
-          Interested in collaborating on data science, applied AI, or portfolio projects? Reach out
-          and I will follow up.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button asChild variant="outline" size="lg">
-            <a
-              href={EMAIL_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Mail className="size-4" />
-              Email me
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Linkedin className="size-4" />
-              LinkedIn
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a
-              href="https://github.com/rihua-tech"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Github className="size-4" />
-              GitHub
-            </a>
-          </Button>
-        </div>
+    <Section id="contact" title="Contact" className="py-8 text-left md:py-10">
+      <p className="mb-6 max-w-prose text-pretty text-body-foreground">
+        I’m open to Data Scientist and Applied AI Engineer opportunities. If my background and
+        projects align with your team’s needs, I’d be happy to connect.
+      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button asChild variant="outline" size="lg">
+          <a
+            href={EMAIL_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Mail className="size-4" />
+            Email me
+          </a>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Linkedin className="size-4" />
+            LinkedIn
+          </a>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <a
+            href="https://github.com/rihua-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github className="size-4" />
+            GitHub
+          </a>
+        </Button>
       </div>
     </Section>
   )

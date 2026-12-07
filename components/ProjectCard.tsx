@@ -29,13 +29,14 @@ interface ProjectActionButtonProps {
   label: string
   icon: LucideIcon
   ariaLabel: string
+  primary?: boolean
 }
 
 function isExternalUrl(href: string) {
   return href.startsWith("http://") || href.startsWith("https://")
 }
 
-function ProjectActionButton({ href, label, icon: Icon, ariaLabel }: ProjectActionButtonProps) {
+function ProjectActionButton({ href, label, icon: Icon, ariaLabel, primary }: ProjectActionButtonProps) {
   if (!href) {
     return null
   }
@@ -51,9 +52,9 @@ function ProjectActionButton({ href, label, icon: Icon, ariaLabel }: ProjectActi
 
   if (isExternalUrl(href)) {
     return (
-      <Button asChild size="sm" variant="outline">
+      <Button asChild size="sm" variant={primary ? "default" : "outline"}>
         <a href={href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel}>
-          <Icon className="size-4" />
+          <Icon className="size-4" aria-hidden="true" />
           {label}
         </a>
       </Button>
@@ -61,16 +62,19 @@ function ProjectActionButton({ href, label, icon: Icon, ariaLabel }: ProjectActi
   }
 
   return (
-    <Button asChild size="sm" variant="outline">
+    <Button asChild size="sm" variant={primary ? "default" : "outline"}>
       <Link href={href} aria-label={ariaLabel}>
-        <Icon className="size-4" />
+        <Icon className="size-4" aria-hidden="true" />
         {label}
       </Link>
     </Button>
   )
 }
 
-function ProjectActions({ project }: { project: PortfolioProject }) {
+function ProjectActions({ project, primaryAction }: {
+  project: PortfolioProject
+  primaryAction?: ProjectActionKey
+}) {
   const actions: Record<
     ProjectActionKey,
     { href?: string; label: string; icon: LucideIcon; ariaLabel: string }
@@ -80,6 +84,18 @@ function ProjectActions({ project }: { project: PortfolioProject }) {
       label: "Case Study",
       icon: FileText,
       ariaLabel: `Open the ${project.title} case study`,
+    },
+    decisionBrief: {
+      href: project.decisionBriefUrl,
+      label: "Decision Brief",
+      icon: FileText,
+      ariaLabel: `Open the ${project.title} business decision brief`,
+    },
+    report: {
+      href: project.reportUrl,
+      label: "Project Report",
+      icon: FileText,
+      ariaLabel: `Open the ${project.title} project report`,
     },
     repo: {
       href: project.repoUrl,
@@ -165,6 +181,7 @@ function ProjectActions({ project }: { project: PortfolioProject }) {
             label={action.label}
             icon={action.icon}
             ariaLabel={action.ariaLabel}
+            primary={actionKey === primaryAction}
           />
         )
       })}
@@ -201,7 +218,9 @@ function ProjectVisual({
         fill
         className={cn(
           featuredCompact
-            ? "object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            ? project.imageFit === "contain"
+              ? "object-contain object-center transition-transform duration-500 group-hover:scale-[1.015]"
+              : "object-cover object-center transition-transform duration-500 group-hover:scale-105"
             : project.imageFit === "contain"
               ? "object-contain object-center transition-transform duration-500 group-hover:scale-[1.015]"
               : cn(
@@ -215,7 +234,7 @@ function ProjectVisual({
           featured
             ? "(max-width: 1099px) 100vw, 56vw"
             : featuredCompact
-              ? "(max-width: 1023px) 100vw, 50vw"
+              ? "(max-width: 1023px) calc(100vw - 3rem), (max-width: 1200px) 50vw, 564px"
               : "(max-width: 768px) 100vw, 33vw"
         }
       />
@@ -342,12 +361,10 @@ export function ProjectCard({
         className,
       )}
     >
-      <div
-        className={cn(
-          "relative overflow-hidden bg-secondary",
-          featuredCompact ? "aspect-[3/2]" : "aspect-video",
-        )}
-      >
+      <div className={cn(
+        "relative overflow-hidden",
+        featuredCompact ? "aspect-[12/5] border-b border-border bg-[#07111d]" : "aspect-video bg-secondary",
+      )}>
         <ProjectVisual project={project} featuredCompact={featuredCompact} />
         {!featuredCompact && (
           <div className="absolute inset-0 bg-gradient-to-t from-card/40 to-transparent" />
@@ -363,7 +380,7 @@ export function ProjectCard({
                   {project.featuredLabel ?? project.topLabel}
                 </p>
               )}
-              <ProjectStatusBadge status={project.status} />
+              {!featuredCompact && <ProjectStatusBadge status={project.status} />}
             </div>
           )}
           <h3
@@ -379,7 +396,30 @@ export function ProjectCard({
           </p>
         </div>
 
-        {homepageHighlights.length > 0 && project.showHighlights && (
+        {featuredCompact && project.featuredMetrics && (
+          <div className="mt-4 border-y border-border py-3">
+            <dl className="grid grid-cols-2 gap-x-4">
+              {project.featuredMetrics.results.map(({ value, label, context }) => (
+                <div key={label} className="flex min-w-0 flex-col">
+                  <dt className="mt-1 text-sm font-medium leading-snug text-foreground">{label}</dt>
+                  <dd className="order-first font-mono text-lg font-semibold leading-tight tracking-tight text-primary sm:text-xl">
+                    {value}
+                  </dd>
+                  {context && (
+                    <dd className="mt-1 text-sm leading-snug text-body-foreground">{context}</dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+            {project.featuredMetrics.context && (
+              <p className="mt-2 text-sm leading-snug text-body-foreground">
+                {project.featuredMetrics.context}
+              </p>
+            )}
+          </div>
+        )}
+
+        {(!featuredCompact || !project.featuredMetrics) && homepageHighlights.length > 0 && project.showHighlights && (
           <ul className="mt-3.5 flex flex-col gap-2">
             {homepageHighlights.map((highlight) => (
               <li
@@ -395,7 +435,7 @@ export function ProjectCard({
 
         {project.stack.length > 0 && (
           <div className="mt-3.5 flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
+            {(featuredCompact ? project.stack.slice(0, 6) : project.stack).map((tech) => (
               <Tag key={tech}>{tech}</Tag>
             ))}
           </div>
@@ -407,7 +447,10 @@ export function ProjectCard({
             featuredCompact ? "mt-auto pt-4" : "mt-4",
           )}
         >
-          <ProjectActions project={project} />
+          <ProjectActions
+            project={project}
+            primaryAction={featuredCompact ? project.primaryCardAction ?? "caseStudy" : undefined}
+          />
         </div>
       </div>
     </article>
