@@ -19,7 +19,7 @@ Offline, leakage-safe eight-class CFPB complaint-classification study comparing 
 - On the corrected shared benchmark, DistilBERT improved Macro F1 from 0.7671 to 0.7949 and increased coverage, while the Linear SVM retained slightly better routed accuracy and misroute rate.
 - Retrospective evaluation on 30,156 leakage-resistant 2025 rows reproduced the same trade-off; V1 remains the temporally validated benchmark while V2 remains a frozen challenger pending a new untouched period.
 
-**Evidence:** [Case Study](https://rihua.dev/projects/financial-complaint-auto-routing-nlp) · [Repository](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp) · [Full Project Report](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/Financial_Complaint_Auto_Routing_NLP_Project_Report.pdf) · [Shared 2024 Evaluation](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/reports/v1_v2_2024_comparison.md) · [2025 Retrospective Evaluation](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/reports/v2_2025_retrospective_results.md)
+**Evidence:** [Case Study](https://rihua.dev/projects/financial-complaint-auto-routing-nlp) · [Repository](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp) · [Full Project Report](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/Complaint_Routing_NLP_Report.pdf) · [Shared 2024 Evaluation](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/reports/v1_v2_2024_comparison.md) · [2025 Retrospective Evaluation](https://github.com/rihua-tech/financial-complaint-auto-routing-nlp/blob/main/reports/v2_2025_retrospective_results.md)
 
 ### CivicLens RAG — NYC 311 Operations Copilot
 
