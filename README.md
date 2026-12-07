@@ -26,10 +26,10 @@ Offline, leakage-safe eight-class CFPB complaint-classification study comparing 
 Hosted non-production hybrid RAG application for grounded NYC 311 documentation Q&A, combining retrieval experimentation, citation validation, explicit abstention handling, and bounded analytics.
 
 - Built hybrid retrieval using semantic search, PostgreSQL full-text search, and deterministic Reciprocal Rank Fusion over a curated NYC 311 corpus, with grounded answers and validated citations.
-- On the approved 24-question local evaluation, hybrid retrieval achieved 83.9% Recall@5 and 92.9% expected-source retrieval across 14 retrieval-eligible questions; reranking improved MRR but slightly reduced Recall@5.
+- On the November 2026 local 24-question benchmark, hybrid retrieval reached 83.9% Recall@5 (n=14) vs. 73.2% for semantic search; reranking did not improve recall (82.1%). The Hybrid + OpenAI run declined all 6 expected abstentions and returned valid citation IDs for 13 of 14 retrieval questions. The hosted demo was not evaluated.
 - Delivered a hosted Next.js → FastAPI → PostgreSQL/pgvector application with four allowlisted read-only analytics tools and explicit non-production boundaries.
 
-**Evidence:** [Live Demo](https://civiclens-rag-nyc311.vercel.app) · [Case Study](https://rihua.dev/projects/civiclens-rag-nyc311) · [Repository](https://github.com/rihua-tech/civiclens-rag-nyc311) · [Architecture](https://github.com/rihua-tech/civiclens-rag-nyc311/blob/main/docs/architecture.md) · [Evaluation Report](https://github.com/rihua-tech/civiclens-rag-nyc311/blob/main/docs/evaluation-report.md)
+**Evidence:** [Live Demo](https://civiclens-rag-nyc311.vercel.app) · [Case Study](https://rihua.dev/projects/civiclens-rag-nyc311) · [Repository](https://github.com/rihua-tech/civiclens-rag-nyc311) · [Architecture](https://github.com/rihua-tech/civiclens-rag-nyc311/blob/main/docs/architecture.md) · [Evaluation Report](https://github.com/rihua-tech/civiclens-rag-nyc311/blob/main/docs/evaluation-p0-report.md) · [Earlier evaluation (August 2026, superseded metric definitions)](https://github.com/rihua-tech/civiclens-rag-nyc311/blob/main/docs/evaluation-report.md)
 
 ## Data & Cloud Foundations
 
