@@ -223,7 +223,7 @@ export const projects: PortfolioProject[] = [
     ],
     highlights: [
       "Combined semantic search and PostgreSQL full-text retrieval with deterministic Reciprocal Rank Fusion (RRF) over curated NYC 311 knowledge.",
-      "In the approved real-local evaluation, hybrid retrieval reached 83.9% Recall@5 and 92.9% expected-source retrieval across 14 retrieval-eligible questions.",
+      "November 2026 local Hybrid + OpenAI evaluation: 83.9% Recall@5 (n=14) and 100% abstention recall (6/6).",
     ],
     featuredMetrics: {
       results: [
