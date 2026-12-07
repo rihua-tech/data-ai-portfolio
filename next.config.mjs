@@ -1,5 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/Rihua_Van_Steenburgh_Resume.pdf",
+        destination: "/resumes/Rihua_Van_Steenburgh_Data_Scientist_Resume.pdf",
+        permanent: true,
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       {
