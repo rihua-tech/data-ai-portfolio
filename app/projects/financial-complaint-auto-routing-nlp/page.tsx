@@ -22,8 +22,9 @@ import { cn } from "@/lib/utils";
 const caseStudyUrl = "/projects/financial-complaint-auto-routing-nlp";
 const repoUrl =
   "https://github.com/rihua-tech/financial-complaint-auto-routing-nlp";
-const reportUrl = `${repoUrl}/blob/main/Financial_Complaint_Auto_Routing_NLP_Project_Report.pdf`;
+const reportUrl = `${repoUrl}/blob/main/Complaint_Routing_NLP_Report.pdf`;
 const architectureUrl = `${repoUrl}#architecture-overview`;
+const architectureDiagramUrl = `${repoUrl}/blob/main/assets/architecture-overview.png`;
 const sharedEvaluationUrl = `${repoUrl}/blob/main/reports/v1_v2_2024_comparison.md`;
 const retrospectiveEvaluationUrl = `${repoUrl}/blob/main/reports/v2_2025_retrospective_results.md`;
 const imageSrc =
@@ -806,6 +807,11 @@ export default function FinancialComplaintNlpCaseStudyPage() {
               <ActionLink
                 href={architectureUrl}
                 label="View Architecture Documentation"
+                icon={Blocks}
+              />
+              <ActionLink
+                href={architectureDiagramUrl}
+                label="View Architecture Diagram"
                 icon={Blocks}
               />
               <ActionLink

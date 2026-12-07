@@ -1,0 +1,166 @@
+import Image from "next/image"
+import Link from "next/link"
+import type { ReactNode } from "react"
+import type { LucideIcon } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+export function CaseSurface({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        "rounded-2xl border border-border bg-card/80 p-5 transition-colors hover:border-primary/25 sm:p-6",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function CaseSection({
+  id,
+  eyebrow,
+  title,
+  description,
+  children,
+}: {
+  id?: string
+  eyebrow: string
+  title: string
+  description?: string
+  children: ReactNode
+}) {
+  return (
+    <section id={id} className="scroll-mt-24 px-6 py-10 md:py-14">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-7 max-w-3xl">
+          <p className="font-mono text-xs tracking-[0.28em] text-primary uppercase">
+            {eyebrow}
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+            {title}
+          </h2>
+          {description && (
+            <p className="mt-4 text-base leading-relaxed text-body-foreground">
+              {description}
+            </p>
+          )}
+        </div>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+export function CaseAction({
+  href,
+  label,
+  icon: Icon,
+  primary = false,
+}: {
+  href: string
+  label: string
+  icon: LucideIcon
+  primary?: boolean
+}) {
+  const content = (
+    <>
+      <Icon className="size-4" aria-hidden="true" />
+      {label}
+    </>
+  )
+
+  if (href.startsWith("http://") || href.startsWith("https://")) {
+    return (
+      <Button asChild size="lg" variant={primary ? "default" : "outline"}>
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {content}
+        </a>
+      </Button>
+    )
+  }
+
+  return (
+    <Button asChild size="lg" variant={primary ? "default" : "outline"}>
+      <Link href={href}>{content}</Link>
+    </Button>
+  )
+}
+
+export function MetricGrid({
+  metrics,
+}: {
+  metrics: Array<{ value: string; label: string; detail?: string }>
+}) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {metrics.map((metric) => (
+        <CaseSurface key={`${metric.label}-${metric.value}`} className="h-full">
+          <p className="text-3xl font-semibold tracking-tight text-primary">
+            {metric.value}
+          </p>
+          <p className="mt-2 font-medium text-foreground">{metric.label}</p>
+          {metric.detail && (
+            <p className="mt-1 text-sm leading-relaxed text-body-foreground">
+              {metric.detail}
+            </p>
+          )}
+        </CaseSurface>
+      ))}
+    </div>
+  )
+}
+
+export function FigurePanel({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+}: {
+  src: string
+  alt: string
+  width: number
+  height: number
+  caption: string
+}) {
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-border bg-white">
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className="h-auto w-full"
+        sizes="(max-width: 768px) 100vw, 1100px"
+      />
+      <figcaption className="border-t border-slate-200 bg-slate-50 px-5 py-3 text-sm leading-relaxed text-slate-700">
+        {caption}
+      </figcaption>
+    </figure>
+  )
+}
+
+export function CaseBulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-3">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-body-foreground">
+          <CheckCircle2
+            className="mt-0.5 size-5 shrink-0 text-primary"
+            aria-hidden="true"
+          />
+          <span className="text-[15px] leading-relaxed sm:text-base">{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}

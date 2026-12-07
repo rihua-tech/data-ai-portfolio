@@ -5,12 +5,15 @@ import { ProjectCard } from "@/components/ProjectCard"
 import { Section } from "@/components/Section"
 
 export function ProjectsSection() {
-  const featuredProjects = projects.filter((project) => project.homepageFeatured)
+  const featuredProjects = projects
+    .filter((project) => project.homepageFeatured)
+    .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
   const dataFoundationProjects = projects.filter(
     (project) => project.category === "DE" && !project.homepageFeatured,
   )
   const supportingProjects = projects.filter(
-    (project) => project.category === "DA" || project.category === "DS",
+    (project) =>
+      !project.homepageFeatured && (project.category === "DA" || project.category === "DS"),
   )
 
   return (
@@ -18,7 +21,7 @@ export function ProjectsSection() {
       {featuredProjects.length > 0 && (
         <div className="mb-16 md:mb-20">
           <h2 className="mb-2 font-mono text-base md:text-lg tracking-widest text-primary uppercase">
-            Featured Data Science • ML • Applied AI
+            Featured Data Science &amp; Applied AI Projects
           </h2>
           <div className="mb-6 h-px bg-border" />
           <div className="grid gap-6 lg:grid-cols-2">

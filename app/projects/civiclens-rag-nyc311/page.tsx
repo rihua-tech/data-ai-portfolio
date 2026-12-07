@@ -29,7 +29,9 @@ const caseStudyUrl = "/projects/civiclens-rag-nyc311"
 const repoUrl = "https://github.com/rihua-tech/civiclens-rag-nyc311"
 const liveDemoUrl = "https://civiclens-rag-nyc311.vercel.app"
 const architectureUrl = `${repoUrl}/blob/main/docs/architecture.md`
+const architectureDiagramUrl = `${repoUrl}/blob/main/docs/assets/civiclens-rag-architecture-overview.jpg`
 const evaluationUrl = `${repoUrl}/blob/main/docs/evaluation-report.md`
+const p0EvaluationUrl = `${repoUrl}/blob/main/docs/evaluation-p0-report.md`
 const deploymentUrl = `${repoUrl}/blob/main/docs/deployment.md`
 const screenshotsUrl = `${repoUrl}/tree/main/docs/screenshots`
 const imageSrc = "/projects/civiclens-rag-nyc311-hosted-v2.jpg"
@@ -626,6 +628,20 @@ export default function CivicLensRagCaseStudyPage() {
             ))}
           </div>
 
+          <Surface className="mt-6 border-primary/20">
+            <h3 className="text-xl font-semibold text-foreground">November 2026 local evaluation</h3>
+            <p className="mt-3 leading-relaxed text-body-foreground">
+              The reviewed local Hybrid + OpenAI run covered 24 questions: 14 retrieval,
+              4 analytics, and 6 expected abstentions. It recorded 83.93% Recall@5,
+              100% abstention recall (6/6), and a 5.56% false-abstention rate (1/18).
+              The figures below come from the August baseline, which used an earlier
+              safe no-answer metric.
+            </p>
+            <div className="mt-4">
+              <ActionButton href={p0EvaluationUrl} label="November Evaluation Report" icon={Search} />
+            </div>
+          </Surface>
+
           <Surface className="mt-6">
             <div className="mb-5 rounded-xl border border-primary/20 bg-primary/10 p-4">
               <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
@@ -915,6 +931,7 @@ export default function CivicLensRagCaseStudyPage() {
                 <ActionButton href={repoUrl} label="GitHub Repo" icon={Github} />
                 <ActionButton href={evaluationUrl} label="Evaluation Report" icon={Search} />
                 <ActionButton href={architectureUrl} label="Architecture" icon={Blocks} />
+                <ActionButton href={architectureDiagramUrl} label="Architecture Diagram" icon={Blocks} />
                 <ActionButton href={deploymentUrl} label="Deployment Proof" icon={Server} />
               </div>
             </Surface>
