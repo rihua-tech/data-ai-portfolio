@@ -1,25 +1,10 @@
 import type { Metadata } from "next"
-import {
-  BarChart3,
-  CalendarRange,
-  Database,
-  FileText,
-  Github,
-  SearchCheck,
-  Timer,
-  TrendingUp,
-} from "lucide-react"
+import type { ReactNode } from "react"
+import { BarChart3, FileText, Github, SearchCheck, TrendingUp } from "lucide-react"
+import { CaseAction } from "@/components/case-study"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
-import { Tag } from "@/components/Tag"
-import {
-  CaseAction,
-  CaseBulletList,
-  CaseSection,
-  CaseSurface,
-  FigurePanel,
-  MetricGrid,
-} from "@/components/case-study"
+import { PermitCategoryFigure, WeeklyBacktestFigure } from "./model-figures"
 
 const caseStudyUrl = "/projects/seattle-building-permit-analytics"
 const repoUrl = "https://github.com/rihua-tech/permit-processing-analytics"
@@ -32,30 +17,21 @@ const coverImage =
 const coverAlt =
   "Historical actual and XGBoost-predicted median Seattle building permit processing time by permit type on the retrospective 2024 H2 holdout."
 
-const technologies = [
-  "Python",
-  "pandas",
-  "scikit-learn",
-  "XGBoost",
-  "Regression",
-  "Time-Series Forecasting",
-  "Temporal Validation",
-  "pytest",
+const headlineMetrics = [
+  { value: "194,564", label: "Historical permit records", context: "Original dataset" },
+  { value: "14.0%", label: "Lower processing-time MAE", context: "vs. Permit-Type Median" },
+  { value: "25.7%", label: "Lower weekly forecast MAE", context: "vs. Seasonal Naive" },
 ]
 
-const recommendations = [
-  "Use observed permit-type ranges to set broad applicant expectations, not individual issuance deadlines.",
-  "Use weekly forecasts as one input to routine intake planning, then check holidays, closures, case mix, open work, and available capacity.",
-  "Validate estimated project cost and other intake fields before operational use; permutation importance shows model reliance, not causation.",
-  "Collect current intake data and run a new prospective validation before using either model in an operating workflow.",
+const regressionRows = [
+  { name: "Global Historical Median", mae: "79.7" },
+  { name: "Permit-Type Median", mae: "65.8" },
+  { name: "XGBoost", mae: "56.6" },
 ]
-
-const limitations = [
-  "Study 2 was designed after the protected 2025 H1 Study 1 result and category errors were known. It was evaluated once on a different retrospective period, 2024 H2, with prior descriptive exposure.",
-  "Only 2,458 of 2,777 holdout applications had valid issuance within 18 months. The regression does not estimate the probability of issuance.",
-  "Permit type, class, ZIP, and estimated cost use a retrospective field-availability assumption; the snapshot does not prove those values were available or unchanged at intake.",
-  "The 2025 forecasting backtest covers one year. Both qualifying peak weeks were underpredicted, and both historical baselines had lower peak-week MAE.",
-  "These are completed historical analyses, not deployed production models or live operational forecasts.",
+const forecastRows = [
+  { name: "Naive", detail: "Previous week", mae: "20.0", wape: "18.3%" },
+  { name: "Seasonal Naive", detail: "52 weeks earlier", mae: "17.7", wape: "16.2%" },
+  { name: "XGBoost", mae: "13.2", wape: "12.1%" },
 ]
 
 export const metadata: Metadata = {
@@ -79,325 +55,185 @@ export const metadata: Metadata = {
   },
 }
 
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 space-y-3 border-t border-border py-6 sm:py-8">
+      <h2 id={`${id}-heading`} className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+function ComparisonTable({
+  caption,
+  maeUnit,
+  rows,
+}: {
+  caption: string
+  maeUnit: string
+  rows: Array<{ name: string; detail?: string; mae: string; wape?: string }>
+}) {
+  const showWape = rows.some((row) => row.wape !== undefined)
+  return (
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <table className="w-full table-fixed border-collapse text-left text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead className="bg-secondary/70 text-foreground">
+          <tr>
+            <th scope="col" className={showWape ? "w-[46%] px-2.5 py-2.5 sm:px-3" : "w-[66%] px-2.5 py-2.5 sm:px-3"}>Model</th>
+            <th scope="col" className="px-2.5 py-2.5 text-right sm:px-3">
+              MAE<span className="block text-xs font-normal text-body-foreground">{maeUnit}</span>
+            </th>
+            {showWape && <th scope="col" className="w-[23%] px-2.5 py-2.5 text-right sm:px-3">WAPE</th>}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border text-body-foreground">
+          {rows.map(({ name, detail, mae, wape }) => (
+            <tr key={name} className={name === "XGBoost" ? "bg-primary/10 text-foreground" : undefined}>
+              <th scope="row" className="px-2.5 py-2.5 font-medium sm:px-3">
+                {name}
+                {detail && <span className="block text-xs font-normal text-muted-foreground">{detail}</span>}
+              </th>
+              <td className="px-2.5 py-2.5 text-right font-mono sm:px-3">{mae}</td>
+              {showWape && <td className="px-2.5 py-2.5 text-right font-mono sm:px-3">{wape}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function SeattleBuildingPermitAnalyticsPage() {
   return (
     <>
       <Navbar />
-      <main role="main" className="relative overflow-hidden">
-        <section className="relative border-b border-border px-6 py-14 md:py-20">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.13),transparent_40%)]" />
+      <main className="relative">
+        <section className="relative px-4 pt-9 pb-6 sm:px-6 sm:pt-12 sm:pb-8">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.13),transparent_45%)]" />
           <div className="relative mx-auto max-w-6xl">
-            <p className="font-mono text-xs tracking-[0.28em] text-primary uppercase">
-              Data Science Case Study · Historical Analysis
+            <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">Data Science Case Study</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+              Seattle Building Permit Analytics
+            </h1>
+            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body-foreground">
+              How long might a permit take, and how many applications could arrive next week?
+              I tested XGBoost against historical baselines to support applicant guidance and intake planning.
             </p>
-            <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
-              <div>
-                <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">
-                  Seattle Building Permit Analytics
-                </h1>
-                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-body-foreground">
-                  A completed, reproducible study of permit processing time and weekly intake.
-                  Chronological evaluation compared XGBoost with transparent historical baselines;
-                  all reported forecasts are backtests, not live production outputs.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {technologies.map((technology) => (
-                    <Tag key={technology}>{technology}</Tag>
-                  ))}
+            <dl className="mt-5 grid gap-2 sm:grid-cols-3">
+              {headlineMetrics.map(({ value, label, context }) => (
+                <div key={label} className="flex items-center gap-x-3 rounded-xl border border-border bg-card/80 px-3 py-2.5 sm:flex-col sm:items-start sm:gap-1 sm:px-4 sm:py-3">
+                  <dt className="order-2 text-sm font-medium text-foreground">
+                    {label}
+                    {context && <span className="block text-xs font-normal text-muted-foreground">{context}</span>}
+                  </dt>
+                  <dd className="order-1 shrink-0 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">{value}</dd>
                 </div>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} primary />
-                  <CaseAction
-                    href={decisionBriefUrl}
-                    label="Business Decision Brief"
-                    icon={FileText}
-                  />
-                </div>
-              </div>
-              <CaseSurface className="border-primary/25 bg-primary/10">
-                <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">
-                  Evaluation boundary
-                </p>
-                <p className="mt-3 text-lg font-semibold text-foreground">
-                  Retrospective and non-production
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-body-foreground">
-                  Current data and a separate prospective validation are required before
-                  operational use.
-                </p>
-              </CaseSurface>
+              ))}
+            </dl>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Historical evaluation only. Mean absolute error (MAE) is the average absolute difference
+              between predictions and actual values.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-primary/80">
+              Python · pandas · scikit-learn · XGBoost · Time Series Forecasting · Temporal Validation
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <CaseAction href={decisionBriefUrl} label="Business Decision Brief" icon={FileText} primary />
+              <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} />
             </div>
           </div>
         </section>
 
-        <CaseSection
-          eyebrow="Headline Evidence"
-          title="Two decisions, evaluated against historical baselines"
-          description="The source snapshot and accepted result artifacts provide the following fixed portfolio claims."
-        >
-          <MetricGrid
-            metrics={[
-              {
-                value: "194,564",
-                label: "Raw permit records",
-                detail: "Fingerprint-verified Seattle snapshot with 41 fields.",
-              },
-              {
-                value: "14.0%",
-                label: "Lower regression MAE",
-                detail: "XGBoost versus Permit-Type Median on the retrospective 2024 H2 holdout.",
-              },
-              {
-                value: "25.7%",
-                label: "Lower weekly forecast MAE",
-                detail: "XGBoost versus Seasonal Naive across the 52-week historical 2025 backtest.",
-              },
-            ]}
-          />
-        </CaseSection>
+        <div className="mx-auto max-w-[75rem] px-4 sm:px-6">
+          <Section id="business-problem" title="Business Problem">
+            <p className="max-w-3xl leading-relaxed text-body-foreground">
+              Applicants need realistic timelines from permit acceptance to issuance. Permit teams need weekly intake
+              estimates for routine planning. Elapsed time can include applicant delays, and intake alone cannot
+              determine staffing needs.
+            </p>
+          </Section>
 
-        <CaseSection
-          id="business-problem"
-          eyebrow="Business Problem"
-          title="Applicant expectations and intake planning"
-          description="The analysis separated an individual permit-duration question from an aggregate weekly demand question."
-        >
-          <div className="grid gap-6 md:grid-cols-2">
-            <CaseSurface>
-              <Timer className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-semibold text-foreground">
-                How long might issuance take?
-              </h3>
-              <p className="mt-3 leading-relaxed text-body-foreground">
-                Estimate calendar days from accepted application to issuance for Building permits,
-                while acknowledging right-censoring, applicant waiting, category variation, and an
-                18-month evaluation window.
-              </p>
-            </CaseSurface>
-            <CaseSurface>
-              <CalendarRange className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-semibold text-foreground">
-                How many applications may arrive next week?
-              </h3>
-              <p className="mt-3 leading-relaxed text-body-foreground">
-                Forecast complete Monday–Sunday Building application counts for routine intake
-                planning, without treating application volume alone as a staffing requirement.
-              </p>
-            </CaseSurface>
-          </div>
-        </CaseSection>
-
-        <CaseSection
-          id="data-methods"
-          eyebrow="Data Cleaning & Feature Engineering"
-          title="Point-in-time features with explicit maturity rules"
-          description="The workflow audited one fingerprinted snapshot, rebuilt approved cleaning in memory, and controlled what information could exist at each prediction date."
-        >
-          <div className="grid gap-6 lg:grid-cols-3">
-            <CaseSurface>
-              <Database className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-semibold text-foreground">Clean and reconcile</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-body-foreground sm:text-base">
-                Parsed dates and project cost, reconciled 194,564 unique permit numbers, retained
-                147,540 valid application events, classified issuance outcomes, and recorded an
-                observation cutoff of December 1, 2026.
-              </p>
-            </CaseSurface>
-            <CaseSurface>
-              <SearchCheck className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-semibold text-foreground">Prevent leakage</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-body-foreground sm:text-base">
-                Training labels were admitted only when the full 18-month outcome window ended
-                before the prediction date. Same-day and future workload events were excluded.
-              </p>
-            </CaseSurface>
-            <CaseSurface>
-              <TrendingUp className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-semibold text-foreground">Engineer history</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-body-foreground sm:text-base">
-                Calendar signals and shifted 7/30/90-day application and 30/90-day issuance windows
-                were combined with permit attributes under a labeled retrospective
-                field-availability assumption. Weekly forecasts used prior complete-week lags and
-                rolling means.
-              </p>
-            </CaseSurface>
-          </div>
-        </CaseSection>
-
-        <CaseSection
-          id="regression"
-          eyebrow="Regression"
-          title="XGBoost improved holdout MAE, with category-level caveats"
-          description="Study 2 scored 2,458 evaluable permits from 2,777 retrospective 2024 H2 applications. The actual median duration was 60.0 days; the median model prediction was 49.3 days."
-        >
-          <div className="overflow-x-auto rounded-2xl border border-border">
-            <table className="w-full min-w-[38rem] border-collapse text-left">
-              <thead className="bg-secondary/70 text-sm text-foreground">
-                <tr>
-                  <th className="px-5 py-4 font-semibold">Model</th>
-                  <th className="px-5 py-4 font-semibold">MAE (days)</th>
-                  <th className="px-5 py-4 font-semibold">Comparison</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border bg-card/80 text-body-foreground">
-                <tr>
-                  <td className="px-5 py-4">Global Historical Median</td>
-                  <td className="px-5 py-4 font-mono">79.7</td>
-                  <td className="px-5 py-4">Transparent global baseline</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-4">Permit-Type Median</td>
-                  <td className="px-5 py-4 font-mono">65.8</td>
-                  <td className="px-5 py-4">Primary historical baseline</td>
-                </tr>
-                <tr className="bg-primary/10 text-foreground">
-                  <td className="px-5 py-4 font-semibold">XGBoost</td>
-                  <td className="px-5 py-4 font-mono font-semibold text-primary">56.6</td>
-                  <td className="px-5 py-4">14.0% lower MAE than Permit-Type Median</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-6">
-            <FigurePanel
-              src="/projects/seattle-building-permit-analytics/processing-time-by-permit-type.png"
-              alt={coverAlt}
-              width={1600}
-              height={850}
-              caption="Source-generated Study 2 chart. Bars compare historical actual medians with model-predicted medians by permit type; they are not individual prediction intervals."
-            />
-          </div>
-        </CaseSection>
-
-        <CaseSection
-          id="validation"
-          eyebrow="Temporal Validation"
-          title="Model selection and final scoring stayed time-ordered"
-        >
-          <div className="grid gap-6 md:grid-cols-2">
-            <CaseSurface>
-              <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">
-                Processing time
-              </p>
-              <h3 className="mt-3 text-xl font-semibold text-foreground">
-                Historical medians remained real competitors
-              </h3>
-              <p className="mt-3 leading-relaxed text-body-foreground">
-                Study 1 used rolling 2022 H1, 2022 H2, and 2023 H1 development folds and retained
-                the Global Historical Median when calendar and workload models did not beat it.
-                Its protected 2025 H1 result was reported rather than reframed. Study 2 then used a
-                documented amendment and a different, retrospective 2024 H2 holdout.
-              </p>
-            </CaseSurface>
-            <CaseSurface>
-              <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">
-                Weekly volume
-              </p>
-              <h3 className="mt-3 text-xl font-semibold text-foreground">
-                Expanding-window backtesting
-              </h3>
-              <p className="mt-3 leading-relaxed text-body-foreground">
-                Model selection used a rolling 2024 development backtest. The one-time 2025 final
-                backtest refit the frozen configuration each week on an expanding history and
-                compared the same 52 forecast dates with previous-week and fixed 52-week baselines.
-              </p>
-            </CaseSurface>
-          </div>
-        </CaseSection>
-
-        <CaseSection
-          id="forecasting"
-          eyebrow="Time-Series Forecasting"
-          title="Lower average weekly error, limited peak-week evidence"
-          description="Across the 2025 historical backtest, XGBoost averaged a 13.2-application miss and 12.1% WAPE. The final week forecast was 97.6 applications versus 94 observed."
-        >
-          <div className="overflow-x-auto rounded-2xl border border-border">
-            <table className="w-full min-w-[38rem] border-collapse text-left">
-              <thead className="bg-secondary/70 text-sm text-foreground">
-                <tr>
-                  <th className="px-5 py-4 font-semibold">Model</th>
-                  <th className="px-5 py-4 font-semibold">MAE (applications/week)</th>
-                  <th className="px-5 py-4 font-semibold">WAPE</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border bg-card/80 text-body-foreground">
-                <tr>
-                  <td className="px-5 py-4">Naive</td>
-                  <td className="px-5 py-4 font-mono">20.0</td>
-                  <td className="px-5 py-4 font-mono">18.3%</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-4">Seasonal Naive</td>
-                  <td className="px-5 py-4 font-mono">17.7</td>
-                  <td className="px-5 py-4 font-mono">16.2%</td>
-                </tr>
-                <tr className="bg-primary/10 text-foreground">
-                  <td className="px-5 py-4 font-semibold">XGBoost</td>
-                  <td className="px-5 py-4 font-mono font-semibold text-primary">13.2</td>
-                  <td className="px-5 py-4 font-mono font-semibold text-primary">12.1%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-6">
-            <FigurePanel
-              src="/projects/seattle-building-permit-analytics/weekly-backtest-2025.png"
-              alt="Actual weekly Seattle Building permit applications compared with XGBoost, naive, and seasonal naive historical backtest predictions across 2025."
-              width={1920}
-              height={800}
-              caption="Source-generated 52-week historical backtest. XGBoost reduced overall MAE but underpredicted both qualifying peak weeks."
-            />
-          </div>
-        </CaseSection>
-
-        <CaseSection
-          id="recommendations"
-          eyebrow="Decision Guidance"
-          title="Use the evidence within its operating boundary"
-        >
-          <div className="grid gap-6 lg:grid-cols-2">
-            <CaseSurface>
-              <h3 className="text-xl font-semibold text-foreground">Recommendations</h3>
-              <div className="mt-5">
-                <CaseBulletList items={recommendations} />
+          <Section id="results" title="Results & Model Performance">
+            <article id="regression" aria-labelledby="regression-heading" className="grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
+              <div className="space-y-3">
+                <h3 id="regression-heading" className="text-xl font-semibold text-foreground">Permit Processing Time Prediction</h3>
+                <p className="leading-relaxed text-body-foreground">
+                  On Study 2’s 2024 H2 holdout, XGBoost averaged a <strong>56.6-day miss</strong>.
+                  The observed median was 60.0 days, while the median prediction was 49.3 days.
+                </p>
+                <ComparisonTable caption="Study 2 holdout comparison" maeUnit="calendar days" rows={regressionRows} />
+                <p className="text-sm leading-relaxed text-body-foreground">
+                  XGBoost beat both baselines for Addition/Alteration and New permits. The permit-type median
+                  was more accurate for Temporary and Tenant Improvement permits. Small samples limit some category comparisons.
+                </p>
               </div>
-            </CaseSurface>
-            <FigurePanel
-              src="/projects/seattle-building-permit-analytics/holdout-permutation-importance.png"
-              alt="Permutation importance on the retrospective permit holdout measured as increase in XGBoost mean absolute error."
-              width={1600}
-              height={850}
-              caption="Source-generated permutation importance. Estimated project cost produced the largest MAE increase when shuffled; this measures reliance, not causal importance."
-            />
-          </div>
-        </CaseSection>
+              <PermitCategoryFigure />
+            </article>
 
-        <CaseSection
-          id="limitations"
-          eyebrow="Limitations"
-          title="Historical evidence, not an operating guarantee"
-        >
-          <CaseSurface>
-            <CaseBulletList items={limitations} />
-          </CaseSurface>
-        </CaseSection>
+            <article id="forecasting" aria-labelledby="forecasting-heading" className="mt-6 grid scroll-mt-24 gap-4 border-t border-border pt-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
+              <div className="space-y-3">
+                <h3 id="forecasting-heading" className="text-xl font-semibold text-foreground">Weekly Application Volume Forecasting</h3>
+                <p className="leading-relaxed text-body-foreground">
+                  XGBoost missed by <strong>13.2 applications</strong> per week on average.
+                  WAPE expresses total absolute misses as a percentage of total applications received.
+                  The final week’s forecast was 97.6 versus 94 observed.
+                </p>
+                <ComparisonTable caption="2025 forecasting backtest comparison, MAE in applications per week" maeUnit="apps/week" rows={forecastRows} />
+                <p className="text-sm leading-relaxed text-body-foreground">
+                  XGBoost underpredicted both qualifying peak weeks. Both baselines had lower peak-week error,
+                  and one backtest year gives limited evidence for surge planning.
+                </p>
+              </div>
+              <WeeklyBacktestFigure />
+            </article>
+          </Section>
 
-        <CaseSection
-          id="evidence"
-          eyebrow="Source Evidence"
-          title="Inspect the accepted artifacts"
-          description="Repository links point to the latest main-branch documentation used for this case study."
-        >
-          <CaseSurface className="border-primary/20 bg-primary/10">
-            <div className="flex flex-wrap gap-3">
-              <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} primary />
-              <CaseAction href={decisionBriefUrl} label="Business Decision Brief" icon={FileText} />
+          <Section id="data-methods" title="Data & Methodology">
+            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+              <li><strong className="text-foreground">Data and features.</strong> In Python, I cleaned dates and costs and retained 147,540 valid application events. Regression used calendar, permit attributes, and prior workload signals. Weekly forecasts used lags and rolling averages from completed weeks.</li>
+              <li id="validation" className="scroll-mt-24"><strong className="text-foreground">Regression validation.</strong> Study 1’s ML candidates did not beat the global median in development, so that baseline went to the protected early-2025 test. Study 2 selected XGBoost on 2022 folds and scored it once on a separate retrospective July–December 2024 holdout. Training admitted only labels whose 18-month outcome window had fully elapsed before prediction.</li>
+              <li><strong className="text-foreground">Forecast validation.</strong> Model selection used a rolling 2024 backtest. The fixed configuration refit each week on expanding history in the 2025 backtest, using the same forecast dates as both baselines.</li>
+            </ul>
+          </Section>
+
+          <Section id="recommendations" title="Business Insights & Recommendations">
+            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+              <li>Use observed ranges by permit type for broad applicant guidance. Keep individual issuance dates out of commitments.</li>
+              <li>Use weekly forecasts for routine intake planning alongside holidays, closures, case complexity, backlog, and capacity.</li>
+              <li>Verify intake fields and validate both models prospectively with current data before operational use.</li>
+            </ul>
+          </Section>
+
+          <Section id="limitations" title="Limitations & Responsible Use">
+            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+              <li>Study 2 followed Study 1’s results, and earlier descriptive summaries included its holdout. Forecast-period aggregates had also been published before final scoring.</li>
+              <li>Regression evaluated 2,458 of 2,777 applications with valid issuance within 18 months. It does not estimate the chance of issuance.</li>
+              <li>The retrospective analysis assumes permit type, class, ZIP, and estimated cost were available at intake. The snapshot cannot confirm those values or rule out later revisions.</li>
+            </ul>
+          </Section>
+
+          <Section id="evidence" title="Project Resources">
+            <div className="flex flex-wrap gap-2">
+              <CaseAction href={decisionBriefUrl} label="Business Decision Brief" icon={FileText} primary />
+              <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} />
               <CaseAction href={study2ReportUrl} label="Regression Holdout Report" icon={BarChart3} />
               <CaseAction href={forecastReportUrl} label="Forecasting Report" icon={TrendingUp} />
-              <CaseAction href={analysisPlanUrl} label="Locked Analysis Plan" icon={SearchCheck} />
+              <CaseAction href={analysisPlanUrl} label="Analysis Plan" icon={SearchCheck} />
             </div>
-          </CaseSurface>
-        </CaseSection>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <a
+                href={`${repoUrl}/blob/main/reports/study2/holdout_permutation_importance.png`}
+                className="font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                Permutation importance chart
+              </a>
+              {" "}in the technical report shows which inputs the model relied on most.
+            </p>
+          </Section>
+        </div>
       </main>
       <Footer />
     </>
