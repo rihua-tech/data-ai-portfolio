@@ -149,6 +149,74 @@ export function FigurePanel({
   )
 }
 
+/**
+ * Body section used by the case-study pages: top rule, compact heading, no eyebrow.
+ * Mirrors the local `Section` helper in the Featured case-study pages.
+ */
+export function CaseStudySection({
+  id,
+  title,
+  children,
+  className,
+}: {
+  id: string
+  title: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={cn("scroll-mt-24 space-y-3 border-t border-border py-6 sm:py-8", className)}
+    >
+      <h2
+        id={`${id}-heading`}
+        className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+      >
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+/**
+ * Bordered figure card with optional title and caption.
+ * Mirrors the local `Figure` helper in the Featured case-study model-figures files.
+ */
+export function CaseFigure({
+  id,
+  title,
+  caption,
+  children,
+  className,
+}: {
+  id?: string
+  title?: string
+  caption?: ReactNode
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <figure
+      id={id}
+      className={cn(
+        "min-w-0 scroll-mt-24 self-start rounded-xl border border-border bg-card p-3 sm:p-5",
+        className,
+      )}
+    >
+      {title && <p className="mb-3 font-semibold text-foreground">{title}</p>}
+      {children}
+      {caption && (
+        <figcaption className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
 export function CaseBulletList({ items }: { items: string[] }) {
   return (
     <ul className="grid gap-3">
