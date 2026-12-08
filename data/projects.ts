@@ -14,6 +14,8 @@ export type ProjectActionKey =
   | "live"
   | "comingSoon"
 
+export type FoundationFlowFigureKey = "nyc311-lakehouse" | "cloud-flight-fare"
+
 export interface PortfolioProject {
   category: ProjectCategory
   homepageFeatured?: boolean
@@ -46,6 +48,8 @@ export interface PortfolioProject {
     results: { value: string; label: string; context?: string }[]
     context?: string
   }
+  flowFigure?: FoundationFlowFigureKey
+  proofPoints?: { label: string; detail: string }[]
   homepageHighlightLimit?: number
   showHighlights?: boolean
   cardActions?: ProjectActionKey[]
@@ -59,8 +63,9 @@ export const projects: PortfolioProject[] = [
     featuredLabel: "AZURE DATA ENGINEERING",
     title: "NYC 311 Service Requests Lakehouse",
     subtitle:
-      "Azure-first medallion lakehouse for NYC 311 operational analytics, transforming raw API data into analytics-ready bronze, silver, and gold datasets.",
+      "Built an Azure lakehouse that lands raw NYC 311 API data with Data Factory and refines it in Databricks into Delta bronze, silver, and gold tables. Demonstrates cloud-run orchestration, dimensional modeling, and reporting-ready marts.",
     image: "/projects/nyc-311-lakehouse.jpg",
+    flowFigure: "nyc311-lakehouse",
     caseStudyUrl: "/projects/nyc-311-service-requests-lakehouse",
     repoUrl: "https://github.com/rihua-tech/nyc-311-service-requests-lakehouse",
     architectureUrl: "https://github.com/rihua-tech/nyc-311-service-requests-lakehouse/blob/main/docs/architecture/nyc311-lakehouse-architecture.png",
@@ -74,35 +79,56 @@ export const projects: PortfolioProject[] = [
       "Delta Lake",
       "Python",
       "SQL",
-      "Power BI",
-      "GitHub Actions",
     ],
     highlights: [
       "Azure Data Factory -> ADLS Gen2 -> Databricks pipeline with proven raw landing and medallion processing",
       "Reusable data quality checks, dimensional models, and reporting marts",
       "Architecture notes, runbooks, SQL assets, notebook exports, and cloud execution proof",
     ],
-    cardActions: ["caseStudy", "repo", "architecture", "executionProof"],
+    proofPoints: [
+      {
+        label: "Data-quality checks",
+        detail: "Bronze, silver, and gold validation plus reusable null, duplicate, schema, and row-count checks.",
+      },
+      {
+        label: "CI",
+        detail: "GitHub Actions runs pytest, Ruff, and JSON validation of the Data Factory assets.",
+      },
+    ],
+    cardActions: ["caseStudy", "repo", "executionProof"],
+    primaryCardAction: "caseStudy",
   },
   {
     category: "DE",
-    topLabel: "REAL AWS CLOUD PROOF",
+    topLabel: "AWS DATA ENGINEERING",
     title: "Cloud Flight Fare Pipeline",
     subtitle:
-      "Real AWS cloud proof project showing EventBridge Scheduler -> ECS/Fargate -> Flight API -> S3 Bronze -> Redshift Serverless -> dbt staging/marts/tests -> CloudWatch Logs, with proof screenshots, runbooks, and cost/secret safety notes.",
+      "Built a scheduled AWS batch pipeline that runs in a Fargate container to ingest flight fares into S3, load them into Redshift Serverless, and model them with dbt. Demonstrates a proven end-to-end cloud run, tested marts, and secrets kept out of source control.",
     image: "/projects/cloud-flight-fare-pipeline.jpg",
+    flowFigure: "cloud-flight-fare",
     caseStudyUrl: "/projects/cloud-flight-fare-pipeline",
     repoUrl: "https://github.com/rihua-tech/cloud-flight-fare-pipeline",
     architectureUrl: "https://github.com/rihua-tech/cloud-flight-fare-pipeline/blob/main/docs/images/current-proven-aws-path.png",
     executionProofUrl: "/projects/cloud-flight-fare-pipeline#execution-proof",
     docsUrl: "https://github.com/rihua-tech/cloud-flight-fare-pipeline/tree/main/docs",
-    stack: ["AWS", "ECS/Fargate", "EventBridge", "S3", "Redshift", "dbt", "Docker", "CloudWatch"],
+    stack: ["ECS/Fargate", "EventBridge", "S3", "Redshift Serverless", "dbt", "Docker", "Python"],
     highlights: [
       "Proven AWS path: EventBridge Scheduler -> ECS/Fargate -> S3 Bronze -> Redshift Serverless -> dbt marts/tests",
       "CloudWatch success logs, proof screenshots, runbooks, and cost/secret safety notes",
       "Docker batch runner, Redshift COPY load, dbt models/tests, and mart verification",
     ],
-    cardActions: ["caseStudy", "repo", "architecture", "executionProof"],
+    proofPoints: [
+      {
+        label: "dbt tests",
+        detail: "Not-null and uniqueness tests on staging and mart models pass in the Redshift dbt build.",
+      },
+      {
+        label: "Success logs",
+        detail: "Manual and scheduled Fargate runs both logged the batch success marker in CloudWatch.",
+      },
+    ],
+    cardActions: ["caseStudy", "repo", "executionProof"],
+    primaryCardAction: "caseStudy",
   },
   {
     category: "DE",

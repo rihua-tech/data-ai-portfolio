@@ -37,9 +37,13 @@ export function ProjectsSection() {
           Data &amp; Cloud Foundations
         </h2>
         <div className="mb-6 h-px bg-border" />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           {dataFoundationProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+            <ProjectCard
+              key={project.title}
+              project={project}
+              foundationCompact={Boolean(project.flowFigure)}
+            />
           ))}
         </div>
       </div>

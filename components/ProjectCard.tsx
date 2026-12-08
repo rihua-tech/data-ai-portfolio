@@ -3,6 +3,7 @@ import Image from "next/image"
 import {
   Blocks,
   BookOpen,
+  CircleCheck,
   Clock,
   Database,
   ExternalLink,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { FoundationFlowFigure } from "@/components/foundation-flow-figures"
 import { Tag } from "@/components/Tag"
 import type { PortfolioProject, ProjectActionKey } from "@/data/projects"
 import { cn } from "@/lib/utils"
@@ -21,6 +23,8 @@ interface ProjectCardProps {
   project: PortfolioProject
   featured?: boolean
   featuredCompact?: boolean
+  /** Secondary "Data & Cloud Foundations" card: Featured shell, code-rendered flow figure, light proof row. */
+  foundationCompact?: boolean
   className?: string
 }
 
@@ -261,8 +265,10 @@ export function ProjectCard({
   project,
   featured = false,
   featuredCompact = false,
+  foundationCompact = false,
   className,
 }: ProjectCardProps) {
+  const compact = featuredCompact || foundationCompact
   const homepageHighlights = project.highlights.slice(
     0,
     project.homepageHighlightLimit ?? project.highlights.length,
@@ -357,16 +363,23 @@ export function ProjectCard({
     <article
       className={cn(
         "group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/30",
-        featuredCompact && "h-full",
+        compact && "h-full",
         className,
       )}
     >
       <div className={cn(
         "relative overflow-hidden",
-        featuredCompact ? "aspect-[12/5] border-b border-border bg-[#07111d]" : "aspect-video bg-secondary",
+        compact ? "aspect-[12/5] border-b border-border bg-[#07111d]" : "aspect-video bg-secondary",
       )}>
-        <ProjectVisual project={project} featuredCompact={featuredCompact} />
-        {!featuredCompact && (
+        {foundationCompact && project.flowFigure ? (
+          <FoundationFlowFigure
+            figure={project.flowFigure}
+            className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.015]"
+          />
+        ) : (
+          <ProjectVisual project={project} featuredCompact={compact} />
+        )}
+        {!compact && (
           <div className="absolute inset-0 bg-gradient-to-t from-card/40 to-transparent" />
         )}
       </div>
@@ -380,7 +393,7 @@ export function ProjectCard({
                   {project.featuredLabel ?? project.topLabel}
                 </p>
               )}
-              {!featuredCompact && <ProjectStatusBadge status={project.status} />}
+              {!compact && <ProjectStatusBadge status={project.status} />}
             </div>
           )}
           <h3
@@ -419,6 +432,20 @@ export function ProjectCard({
           </div>
         )}
 
+        {foundationCompact && project.proofPoints && project.proofPoints.length > 0 && (
+          <ul className="mt-4 grid gap-x-5 gap-y-2.5 sm:grid-cols-2" aria-label="Engineering proof">
+            {project.proofPoints.slice(0, 2).map(({ label, detail }) => (
+              <li key={label} className="flex min-w-0 items-start gap-2">
+                <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary/80" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-medium leading-snug text-foreground">{label}</p>
+                  <p className="mt-0.5 text-sm leading-snug text-body-foreground">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
         {(!featuredCompact || !project.featuredMetrics) && homepageHighlights.length > 0 && project.showHighlights && (
           <ul className="mt-3.5 flex flex-col gap-2">
             {homepageHighlights.map((highlight) => (
@@ -444,12 +471,12 @@ export function ProjectCard({
         <div
           className={cn(
             "flex flex-wrap items-center gap-2",
-            featuredCompact ? "mt-auto pt-4" : "mt-4",
+            compact ? "mt-auto pt-4" : "mt-4",
           )}
         >
           <ProjectActions
             project={project}
-            primaryAction={featuredCompact ? project.primaryCardAction ?? "caseStudy" : undefined}
+            primaryAction={compact ? project.primaryCardAction ?? "caseStudy" : undefined}
           />
         </div>
       </div>
