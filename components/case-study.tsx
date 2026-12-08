@@ -217,6 +217,37 @@ export function CaseFigure({
   )
 }
 
+/**
+ * Keeps a wide diagram (e.g. a code-rendered flow figure) at a readable size on
+ * phones: below `sm` the content holds a minimum width and the frame scrolls
+ * sideways with a small "Scroll →" hint; from `sm` up it scales to fit.
+ */
+export function CaseScrollableFigure({
+  label,
+  children,
+  className,
+}: {
+  label: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div className={cn("space-y-1.5", className)}>
+      <div
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        className="overflow-x-auto rounded-lg border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:overflow-hidden"
+      >
+        <div className="min-w-[640px] sm:min-w-0">{children}</div>
+      </div>
+      <p className="text-right font-mono text-[11px] tracking-wide text-muted-foreground sm:hidden" aria-hidden="true">
+        Scroll →
+      </p>
+    </div>
+  )
+}
+
 export function CaseBulletList({ items }: { items: string[] }) {
   return (
     <ul className="grid gap-3">

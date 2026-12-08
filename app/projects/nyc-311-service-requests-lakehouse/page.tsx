@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ExternalLink, Github, ShieldCheck } from "lucide-react"
-import { CaseAction, CaseFigure, CaseStudySection } from "@/components/case-study"
+import { CaseAction, CaseFigure, CaseScrollableFigure, CaseStudySection } from "@/components/case-study"
 import { FoundationFlowFigure } from "@/components/foundation-flow-figures"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
@@ -46,7 +46,8 @@ const medallionLayers = [
 const milestones = [
   {
     value: "milestone-9",
-    label: "Milestone 9",
+    label: "Notebook run (M9)",
+    short: "M9",
     title: "Databricks + ADLS notebooks",
     summary:
       "The first Azure Databricks run against ADLS: setup, bronze, silver, gold, and validation notebooks executed with secret lookups and ADLS-backed Delta outputs.",
@@ -60,7 +61,8 @@ const milestones = [
   },
   {
     value: "milestone-10",
-    label: "Milestone 10",
+    label: "Jobs workflow (M10)",
+    short: "M10",
     title: "Databricks Jobs workflow",
     summary:
       "A Databricks Jobs & Pipelines workflow ran the same notebook chain end to end, with task dependencies and run parameters.",
@@ -74,7 +76,8 @@ const milestones = [
   },
   {
     value: "milestone-11",
-    label: "Milestone 11",
+    label: "ADF handoff (M11)",
+    short: "M11",
     title: "ADF raw landing + Databricks handoff",
     summary:
       "Data Factory called the NYC 311 REST API, landed raw JSON in ADLS, and handed off to Databricks for bronze, silver, and gold processing. Closeout was validated with manual or path-based checks on the ADLS-backed Delta outputs.",
@@ -182,7 +185,7 @@ export default function NYC311CaseStudyPage() {
               tables, verified through recorded cloud runs.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Cloud-proven Azure path (Milestone 11) · Power BI report planned · Starter infrastructure definitions
+              Cloud-proven ADF → Databricks path · Power BI report planned
             </p>
             <p className="mt-2 text-xs leading-relaxed text-primary/80">
               Azure Data Factory · ADLS Gen2 · Azure Databricks · PySpark · Delta Lake · SQL · pytest · GitHub Actions
@@ -231,7 +234,7 @@ export default function NYC311CaseStudyPage() {
               <CaseFigure
                 caption={
                   <>
-                    Simplified Milestone 11 path; Power BI is a planned consumer. Details:{" "}
+                    Details:{" "}
                     <a href={`${blobUrl}/docs/architecture/architecture-diagram.md`} className={linkClass}>
                       architecture diagram
                     </a>{" "}
@@ -243,9 +246,9 @@ export default function NYC311CaseStudyPage() {
                   </>
                 }
               >
-                <div className="overflow-hidden rounded-lg border border-border">
+                <CaseScrollableFigure label="NYC 311 lakehouse architecture figure">
                   <FoundationFlowFigure figure="nyc311-lakehouse" />
-                </div>
+                </CaseScrollableFigure>
               </CaseFigure>
             </div>
           </CaseStudySection>
@@ -320,7 +323,7 @@ export default function NYC311CaseStudyPage() {
                 ))}
               </TabsList>
 
-              {milestones.map(({ value, label, title, summary, folder, shots }) => (
+              {milestones.map(({ value, short, title, summary, folder, shots }) => (
                 <TabsContent
                   key={value}
                   value={value}
@@ -335,7 +338,7 @@ export default function NYC311CaseStudyPage() {
                   </ul>
                   <p className="text-sm">
                     <a href={`${treeUrl}/${folder}`} className={linkClass}>
-                      All {label} screenshots
+                      All {short} screenshots
                     </a>
                   </p>
                 </TabsContent>
