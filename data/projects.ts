@@ -121,12 +121,12 @@ export const projects: PortfolioProject[] = [
     ],
     proofPoints: [
       {
-        label: "dbt tests",
+        label: "CI + dbt tests",
         detail: "Ruff, pytest, and dbt build with tests in CI",
       },
       {
-        label: "Success logs",
-        detail: "Manual and scheduled runs logged success in CloudWatch",
+        label: "Cloud run verification",
+        detail: "Successful manual and scheduled runs verified in CloudWatch",
       },
     ],
     cardActions: ["caseStudy", "repo", "executionProof"],
