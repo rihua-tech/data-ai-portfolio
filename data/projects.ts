@@ -50,6 +50,8 @@ export interface PortfolioProject {
   }
   flowFigure?: FoundationFlowFigureKey
   proofPoints?: { label: string; detail: string }[]
+  /** Overrides the category-based homepage section for non-featured projects. */
+  homepageSection?: "foundations" | "supporting"
   homepageHighlightLimit?: number
   showHighlights?: boolean
   cardActions?: ProjectActionKey[]
@@ -63,7 +65,7 @@ export const projects: PortfolioProject[] = [
     featuredLabel: "AZURE DATA ENGINEERING",
     title: "NYC 311 Service Requests Lakehouse",
     subtitle:
-      "Built an Azure lakehouse that lands raw NYC 311 API data with Data Factory and refines it in Databricks into Delta bronze, silver, and gold tables. Demonstrates cloud-run orchestration, dimensional modeling, and reporting-ready marts.",
+      "Built an Azure medallion lakehouse that turns raw NYC 311 API data into analytics-ready Delta tables and marts.",
     image: "/projects/nyc-311-lakehouse.jpg",
     flowFigure: "nyc311-lakehouse",
     caseStudyUrl: "/projects/nyc-311-service-requests-lakehouse",
@@ -88,11 +90,11 @@ export const projects: PortfolioProject[] = [
     proofPoints: [
       {
         label: "Data-quality checks",
-        detail: "Bronze, silver, and gold validation plus reusable null, duplicate, schema, and row-count checks.",
+        detail: "Reusable null, duplicate, schema, and row-count checks",
       },
       {
         label: "CI",
-        detail: "GitHub Actions runs pytest, Ruff, and JSON validation of the Data Factory assets.",
+        detail: "pytest, Ruff, and JSON validation on GitHub Actions",
       },
     ],
     cardActions: ["caseStudy", "repo", "executionProof"],
@@ -103,7 +105,7 @@ export const projects: PortfolioProject[] = [
     topLabel: "AWS DATA ENGINEERING",
     title: "Cloud Flight Fare Pipeline",
     subtitle:
-      "Built a scheduled AWS batch pipeline that runs in a Fargate container to ingest flight fares into S3, load them into Redshift Serverless, and model them with dbt. Demonstrates a proven end-to-end cloud run, tested marts, and secrets kept out of source control.",
+      "Built a scheduled AWS batch pipeline that ingests flight fares into S3 and models them in Redshift Serverless with dbt.",
     image: "/projects/cloud-flight-fare-pipeline.jpg",
     flowFigure: "cloud-flight-fare",
     caseStudyUrl: "/projects/cloud-flight-fare-pipeline",
@@ -120,11 +122,11 @@ export const projects: PortfolioProject[] = [
     proofPoints: [
       {
         label: "dbt tests",
-        detail: "Not-null and uniqueness tests on staging and mart models pass in the Redshift dbt build.",
+        detail: "Ruff, pytest, and dbt build with tests in CI",
       },
       {
         label: "Success logs",
-        detail: "Manual and scheduled Fargate runs both logged the batch success marker in CloudWatch.",
+        detail: "Manual and scheduled runs logged success in CloudWatch",
       },
     ],
     cardActions: ["caseStudy", "repo", "executionProof"],
@@ -132,17 +134,18 @@ export const projects: PortfolioProject[] = [
   },
   {
     category: "DE",
+    homepageSection: "supporting",
     title: "Travelpayouts Flight Collector",
     topLabel: "PYTHON DATA INGESTION",
     subtitle:
-      "Python API ingestion project that collects live Travelpayouts flight fare data and publishes dated CSV snapshots for analytics.",
+      "Daily Python API ingestion job that collects live Travelpayouts flight prices and saves dated CSV snapshots locally, with tests and CI.",
     image: "/projects/travelpayouts-flight-collector.jpg",
     repoUrl: "https://github.com/rihua-tech/travelpayouts-flight-collector",
     dataUrl: "https://github.com/rihua-tech/flight-price-data",
     stack: ["Python", "API Ingestion", "CSV", "Scheduling", "pytest", "GitHub Actions"],
     highlights: [
       "Collects live flight pricing data from the Travelpayouts API",
-      "Generates immutable daily CSV snapshots",
+      "Saves dated daily CSV snapshots locally",
       "Includes tests, CI, and automated scheduling",
     ],
   },

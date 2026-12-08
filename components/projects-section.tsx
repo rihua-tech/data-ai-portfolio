@@ -9,11 +9,17 @@ export function ProjectsSection() {
     .filter((project) => project.homepageFeatured)
     .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
   const dataFoundationProjects = projects.filter(
-    (project) => project.category === "DE" && !project.homepageFeatured,
+    (project) =>
+      !project.homepageFeatured &&
+      (project.homepageSection ?? (project.category === "DE" ? "foundations" : undefined)) ===
+        "foundations",
   )
   const supportingProjects = projects.filter(
     (project) =>
-      !project.homepageFeatured && (project.category === "DA" || project.category === "DS"),
+      !project.homepageFeatured &&
+      (project.homepageSection ??
+        (project.category === "DA" || project.category === "DS" ? "supporting" : undefined)) ===
+        "supporting",
   )
 
   return (
