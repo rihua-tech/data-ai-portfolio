@@ -14,6 +14,8 @@ export type ProjectActionKey =
   | "live"
   | "comingSoon"
 
+export type FoundationFlowFigureKey = "nyc311-lakehouse" | "cloud-flight-fare"
+
 export interface PortfolioProject {
   category: ProjectCategory
   homepageFeatured?: boolean
@@ -46,6 +48,10 @@ export interface PortfolioProject {
     results: { value: string; label: string; context?: string }[]
     context?: string
   }
+  flowFigure?: FoundationFlowFigureKey
+  proofPoints?: { label: string; detail: string }[]
+  /** Overrides the category-based homepage section for non-featured projects. */
+  homepageSection?: "foundations" | "supporting"
   homepageHighlightLimit?: number
   showHighlights?: boolean
   cardActions?: ProjectActionKey[]
@@ -59,8 +65,9 @@ export const projects: PortfolioProject[] = [
     featuredLabel: "AZURE DATA ENGINEERING",
     title: "NYC 311 Service Requests Lakehouse",
     subtitle:
-      "Azure-first medallion lakehouse for NYC 311 operational analytics, transforming raw API data into analytics-ready bronze, silver, and gold datasets.",
+      "Built an Azure medallion lakehouse that turns raw NYC 311 API data into analytics-ready Delta tables and marts.",
     image: "/projects/nyc-311-lakehouse.jpg",
+    flowFigure: "nyc311-lakehouse",
     caseStudyUrl: "/projects/nyc-311-service-requests-lakehouse",
     repoUrl: "https://github.com/rihua-tech/nyc-311-service-requests-lakehouse",
     architectureUrl: "https://github.com/rihua-tech/nyc-311-service-requests-lakehouse/blob/main/docs/architecture/nyc311-lakehouse-architecture.png",
@@ -74,49 +81,71 @@ export const projects: PortfolioProject[] = [
       "Delta Lake",
       "Python",
       "SQL",
-      "Power BI",
-      "GitHub Actions",
     ],
     highlights: [
       "Azure Data Factory -> ADLS Gen2 -> Databricks pipeline with proven raw landing and medallion processing",
       "Reusable data quality checks, dimensional models, and reporting marts",
       "Architecture notes, runbooks, SQL assets, notebook exports, and cloud execution proof",
     ],
-    cardActions: ["caseStudy", "repo", "architecture", "executionProof"],
+    proofPoints: [
+      {
+        label: "Data-quality checks",
+        detail: "Reusable null, duplicate, schema, and row-count checks",
+      },
+      {
+        label: "CI",
+        detail: "pytest, Ruff, and JSON validation on GitHub Actions",
+      },
+    ],
+    cardActions: ["caseStudy", "repo", "executionProof"],
+    primaryCardAction: "caseStudy",
   },
   {
     category: "DE",
-    topLabel: "REAL AWS CLOUD PROOF",
+    topLabel: "AWS DATA ENGINEERING",
     title: "Cloud Flight Fare Pipeline",
     subtitle:
-      "Real AWS cloud proof project showing EventBridge Scheduler -> ECS/Fargate -> Flight API -> S3 Bronze -> Redshift Serverless -> dbt staging/marts/tests -> CloudWatch Logs, with proof screenshots, runbooks, and cost/secret safety notes.",
+      "Built a scheduled AWS batch pipeline that ingests flight fares into S3 and models them in Redshift Serverless with dbt.",
     image: "/projects/cloud-flight-fare-pipeline.jpg",
+    flowFigure: "cloud-flight-fare",
     caseStudyUrl: "/projects/cloud-flight-fare-pipeline",
     repoUrl: "https://github.com/rihua-tech/cloud-flight-fare-pipeline",
     architectureUrl: "https://github.com/rihua-tech/cloud-flight-fare-pipeline/blob/main/docs/images/current-proven-aws-path.png",
     executionProofUrl: "/projects/cloud-flight-fare-pipeline#execution-proof",
     docsUrl: "https://github.com/rihua-tech/cloud-flight-fare-pipeline/tree/main/docs",
-    stack: ["AWS", "ECS/Fargate", "EventBridge", "S3", "Redshift", "dbt", "Docker", "CloudWatch"],
+    stack: ["ECS/Fargate", "EventBridge", "S3", "Redshift Serverless", "dbt", "Docker", "Python"],
     highlights: [
       "Proven AWS path: EventBridge Scheduler -> ECS/Fargate -> S3 Bronze -> Redshift Serverless -> dbt marts/tests",
       "CloudWatch success logs, proof screenshots, runbooks, and cost/secret safety notes",
       "Docker batch runner, Redshift COPY load, dbt models/tests, and mart verification",
     ],
-    cardActions: ["caseStudy", "repo", "architecture", "executionProof"],
+    proofPoints: [
+      {
+        label: "CI + dbt tests",
+        detail: "Ruff, pytest, and dbt build with tests in CI",
+      },
+      {
+        label: "Cloud run verification",
+        detail: "Successful manual and scheduled runs verified in CloudWatch",
+      },
+    ],
+    cardActions: ["caseStudy", "repo", "executionProof"],
+    primaryCardAction: "caseStudy",
   },
   {
     category: "DE",
+    homepageSection: "supporting",
     title: "Travelpayouts Flight Collector",
     topLabel: "PYTHON DATA INGESTION",
     subtitle:
-      "Python API ingestion project that collects live Travelpayouts flight fare data and publishes dated CSV snapshots for analytics.",
+      "Daily Python API ingestion job that collects live Travelpayouts flight prices and saves dated CSV snapshots locally, with tests and CI.",
     image: "/projects/travelpayouts-flight-collector.jpg",
     repoUrl: "https://github.com/rihua-tech/travelpayouts-flight-collector",
     dataUrl: "https://github.com/rihua-tech/flight-price-data",
     stack: ["Python", "API Ingestion", "CSV", "Scheduling", "pytest", "GitHub Actions"],
     highlights: [
       "Collects live flight pricing data from the Travelpayouts API",
-      "Generates immutable daily CSV snapshots",
+      "Saves dated daily CSV snapshots locally",
       "Includes tests, CI, and automated scheduling",
     ],
   },
