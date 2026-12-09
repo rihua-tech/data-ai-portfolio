@@ -99,8 +99,8 @@ const stages: Array<{
     title: "Scheduled batch on ECS Fargate",
     summary: (
       <>
-        The same steps ran as one Docker task on ECS Fargate, first started by hand and then by EventBridge
-        Scheduler. The scheduled run&apos;s CloudWatch log ends with{" "}
+        The full batch (ingest, load, dbt build, verify) ran as one Docker task on ECS Fargate, first started by
+        hand and then by EventBridge Scheduler. The scheduled run&apos;s CloudWatch log ends with{" "}
         <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-sm text-secondary-foreground">
           WEEK9_BATCH_SUCCESS
         </code>
@@ -273,9 +273,13 @@ export default function CloudFlightFarePipelinePage() {
                 <a href={`${blobUrl}/README.md#example-queries--outputs`} className={linkClass}>
                   monthly fare movement
                 </a>
-                , and{" "}
+                ,{" "}
                 <a href={`${blobUrl}/sql/analysis/lead_time_buckets.sql`} className={linkClass}>
                   lead-time buckets
+                </a>
+                , and{" "}
+                <a href={`${blobUrl}/sql/analysis/weekday_vs_weekend.sql`} className={linkClass}>
+                  weekday vs. weekend fares
                 </a>
                 .
               </li>
@@ -384,7 +388,7 @@ export default function CloudFlightFarePipelinePage() {
                     </a>{" "}
                     runs locally only; EventBridge Scheduler is the cloud trigger.
                   </li>
-                  <li>Infrastructure: AWS CLI JSON templates; no Terraform or CloudFormation yet.</li>
+                  <li>Infrastructure: AWS CLI JSON templates.</li>
                   <li>
                     BI: a static{" "}
                     <a href={`${blobUrl}/docs/images/dashboard_screenshot.png`} className={linkClass}>
