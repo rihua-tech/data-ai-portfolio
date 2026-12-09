@@ -16,6 +16,11 @@ const nextConfig = {
         hostname: "raw.githubusercontent.com",
         pathname: "/rihua-tech/nyc-311-service-requests-lakehouse/**",
       },
+      {
+        protocol: "https",
+        hostname: "raw.githubusercontent.com",
+        pathname: "/rihua-tech/cloud-flight-fare-pipeline/**",
+      },
     ],
   },
 }
