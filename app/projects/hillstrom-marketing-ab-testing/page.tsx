@@ -15,7 +15,7 @@ const simulationReportUrl = `${repoUrl}/blob/main/reports/simulation-validation.
 const businessImpactUrl = `${repoUrl}/blob/main/reports/business-impact-analysis.md`
 const dataQualityUrl = `${repoUrl}/blob/main/reports/data-quality-audit.md`
 const coverImage = "/projects/hillstrom-ab-testing/primary-conversion.svg"
-const ogImage = "/projects/hillstrom-ab-testing/primary-conversion-og.png"
+const ogImage = "/projects/hillstrom-ab-testing/og-conversion-lift.png"
 const coverAlt =
   "Measured two-week purchase conversion effects for Mens and Womens email assignments versus no-email Control, with individual 95 percent Newcombe intervals."
 
