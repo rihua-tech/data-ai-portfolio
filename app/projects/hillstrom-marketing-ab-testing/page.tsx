@@ -15,6 +15,7 @@ const simulationReportUrl = `${repoUrl}/blob/main/reports/simulation-validation.
 const businessImpactUrl = `${repoUrl}/blob/main/reports/business-impact-analysis.md`
 const dataQualityUrl = `${repoUrl}/blob/main/reports/data-quality-audit.md`
 const coverImage = "/projects/hillstrom-ab-testing/primary-conversion.svg"
+const ogImage = "/projects/hillstrom-ab-testing/primary-conversion-og.png"
 const coverAlt =
   "Measured two-week purchase conversion effects for Mens and Womens email assignments versus no-email Control, with individual 95 percent Newcombe intervals."
 
@@ -61,14 +62,14 @@ export const metadata: Metadata = {
     description:
       "Randomized three-arm experiment with confirmatory conversion effects, simulation validation, and explicitly modeled campaign economics.",
     url: caseStudyUrl,
-    images: [{ url: coverImage, alt: coverAlt }],
+    images: [{ url: ogImage, alt: coverAlt }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hillstrom Marketing A/B/n Testing & Causal Impact Analysis",
     description:
       "Holm-adjusted causal inference and Monte Carlo validation for a 64,000-customer randomized experiment.",
-    images: [coverImage],
+    images: [ogImage],
   },
 }
 

@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Rihua Van Steenburgh | Data Scientist | Applied AI & Machine Learning",
   description:
     "Data Scientist building production-oriented machine learning and applied AI applications, with strengths in NLP, RAG, model and LLM evaluation, and cloud data engineering.",
-  ogImage: "/projects/financial-complaint-nlp-routing-architecture-v2.jpg",
+  ogImage: "/projects/financial-complaint-nlp-routing-architecture-v2-og.png",
 } as const
 
 export function getSiteUrl() {
