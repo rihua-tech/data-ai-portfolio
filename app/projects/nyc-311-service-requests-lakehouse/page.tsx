@@ -1,8 +1,13 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ExternalLink, Github, ShieldCheck } from "lucide-react"
-import { CaseAction, CaseFigure, CaseScrollableFigure, CaseStudySection } from "@/components/case-study"
+import { ArrowLeft, Github, ShieldCheck } from "lucide-react"
+import {
+  CaseAction,
+  CaseFigure,
+  CaseProofThumbnail,
+  CaseScrollableFigure,
+  CaseStudySection,
+} from "@/components/case-study"
 import { FoundationFlowFigure } from "@/components/foundation-flow-figures"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
@@ -124,40 +129,6 @@ export const metadata: Metadata = {
 
 function rawUrl(path: string) {
   return `${repoRawBase}/${path.split("/").map(encodeURIComponent).join("/")}`
-}
-
-function ProofThumbnail({ title, path, caption }: { title: string; path: string; caption: string }) {
-  const src = rawUrl(path)
-
-  return (
-    <li className="min-w-0">
-      <a
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group block h-full overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <span className="relative block aspect-[16/10] overflow-hidden bg-secondary">
-          <Image
-            src={src}
-            alt={`${title} screenshot`}
-            fill
-            unoptimized
-            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        </span>
-        <span className="block p-3">
-          <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-            {title}
-            <ExternalLink className="size-3.5 text-primary" aria-hidden="true" />
-            <span className="sr-only">(opens full-size screenshot)</span>
-          </span>
-          <span className="mt-1 block text-sm leading-snug text-body-foreground">{caption}</span>
-        </span>
-      </a>
-    </li>
-  )
 }
 
 export default function NYC311CaseStudyPage() {
@@ -333,7 +304,12 @@ export default function NYC311CaseStudyPage() {
                   <p className="max-w-3xl leading-relaxed text-body-foreground">{summary}</p>
                   <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {shots.map((shot) => (
-                      <ProofThumbnail key={shot.path} {...shot} />
+                      <CaseProofThumbnail
+                        key={shot.path}
+                        title={shot.title}
+                        src={rawUrl(shot.path)}
+                        caption={shot.caption}
+                      />
                     ))}
                   </ul>
                   <p className="text-sm">

@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
-import { CheckCircle2 } from "lucide-react"
+import { CheckCircle2, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -245,6 +245,51 @@ export function CaseScrollableFigure({
         Scroll →
       </p>
     </div>
+  )
+}
+
+/**
+ * Linked screenshot thumbnail for an Execution Proof grid; render inside a `<ul>`.
+ * The image is decorative (`alt=""`) because the visible title already names the
+ * link, so screen readers don't hear the title twice before the caption.
+ */
+export function CaseProofThumbnail({
+  title,
+  src,
+  caption,
+}: {
+  title: string
+  src: string
+  caption: string
+}) {
+  return (
+    <li className="min-w-0">
+      <a
+        href={src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block h-full overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <span className="relative block aspect-[16/10] overflow-hidden bg-secondary">
+          <Image
+            src={src}
+            alt=""
+            fill
+            unoptimized
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </span>
+        <span className="block p-3">
+          <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            {title}
+            <ExternalLink className="size-3.5 text-primary" aria-hidden="true" />
+            <span className="sr-only">(opens full-size screenshot)</span>
+          </span>
+          <span className="mt-1 block text-sm leading-snug text-body-foreground">{caption}</span>
+        </span>
+      </a>
+    </li>
   )
 }
 
