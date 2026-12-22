@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { BarChart3, Blocks, CalendarRange, FileText, Github } from "lucide-react"
-import { CaseAction } from "@/components/case-study"
+import { CaseAction, CaseReturnLink } from "@/components/case-study"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
 import { percent, primaryRows, retrospective, routingMetrics, sharedBenchmark, sharedRows } from "./evaluation-results"
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 space-y-3 border-t border-border py-6 sm:py-8">
-      <h2 id={`${id}-heading`} className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+    <section id={id} aria-labelledby={`${id}-heading`} className="case-section">
+      <h2 id={`${id}-heading`}>
         {title}
       </h2>
       {children}
@@ -81,8 +81,8 @@ function ComparisonTable({ historical }: { historical: boolean }) {
   ]
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
-      <table className="w-full table-fixed border-collapse text-left text-sm">
+    <div role="region" aria-label="Model benchmark comparison" tabIndex={0} className="case-table">
+      <table>
         <caption className="sr-only">
           {historical ? "Shared 2024 benchmark, 6,609 complaints" : "2025 retrospective primary cohort, 30,156 complaints"}
         </caption>
@@ -92,7 +92,7 @@ function ComparisonTable({ historical }: { historical: boolean }) {
             {sharedBenchmark.map(({ model, name }) => (
               <th key={model} scope="col" className="px-1.5 py-2.5 text-right sm:px-3">
                 {model}
-                {historical && <span className="block text-xs font-normal text-body-foreground">{name}</span>}
+                {historical && <span className="mt-1 block text-sm font-[450] text-body-foreground">{name}</span>}
               </th>
             ))}
           </tr>
@@ -116,47 +116,47 @@ export default function FinancialComplaintNlpCaseStudyPage() {
   return (
     <>
       <Navbar />
-      <main className="relative">
-        <section id="summary" className="relative scroll-mt-24 px-4 pt-9 pb-6 sm:px-6 sm:pt-12 sm:pb-8">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.13),transparent_45%)]" />
+      <main className="reading-text relative">
+        <section id="summary" className="relative scroll-mt-24 bg-muted px-5 py-10 sm:px-6 md:py-12 lg:py-16">
           <div className="relative mx-auto max-w-6xl">
-            <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">Data Science Case Study</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+            <CaseReturnLink section="projects" />
+            <p className="text-sm font-semibold tracking-[0.1em] text-primary uppercase">Data Science Case Study</p>
+            <h1 className="mt-3 text-[clamp(2rem,4vw,3.25rem)]/[1.15] font-bold tracking-tight text-balance text-foreground">
               Financial Complaint Auto-Routing with NLP
             </h1>
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body-foreground">
+            <p className="lead-text mt-5">
               How can financial complaints be routed accurately without automating uncertain cases? I compared
               classical and transformer NLP models using leakage-safe evaluation and human-in-the-loop routing.
             </p>
-            <dl className="mt-5 grid gap-2 sm:grid-cols-3">
+            <dl className="mt-7 grid gap-4 md:grid-cols-3">
               {headlineMetrics.map(({ value, label, context }) => (
-                <div key={label} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 rounded-xl border border-border bg-card/80 px-3 py-2.5 sm:flex-col sm:items-start sm:gap-1 sm:px-4 sm:py-3">
-                  <dt className="order-2 text-sm font-medium text-foreground">
+                <div key={label} className="flex min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-5">
+                  <dt className="metric-label order-2 text-foreground">
                     {label}
-                    <span className="block text-xs font-normal text-muted-foreground">{context}</span>
+                    <span className="support-text mt-1 block text-muted-foreground">{context}</span>
                   </dt>
-                  <dd className="order-1 shrink-0 text-2xl font-semibold tracking-tight whitespace-nowrap text-primary sm:text-xl md:text-2xl lg:text-3xl">
+                  <dd className="metric-value order-1 text-primary">
                     {value}
                   </dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="support-text mt-5 text-muted-foreground">
               Offline evaluation · Eight CFPB product categories · Not a production deployment
             </p>
-            <p id="technology" className="mt-2 scroll-mt-24 text-xs leading-relaxed text-primary/80">
+            <p id="technology" className="mt-2 scroll-mt-24 support-text text-primary">
               Python · scikit-learn · TF-IDF · Linear SVM · PyTorch · DistilBERT · Temporal Validation
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-3">
               <CaseAction href={reportUrl} label="Full Project Report" icon={FileText} primary />
               <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} />
             </div>
           </div>
         </section>
 
-        <div className="mx-auto max-w-[75rem] px-4 sm:px-6">
+        <div className="mx-auto max-w-[75rem] px-5 sm:px-6">
           <Section id="business-problem" title="Business Problem">
-            <p className="max-w-3xl leading-relaxed text-body-foreground">
+            <p className="max-w-[72ch] text-body-foreground">
               Complaint teams must route unstructured narratives to the right product team, and wrong assignments can
               delay resolution. This eight-class decision-support workflow recommends a route only when the model
               clears its thresholds and intentionally sends uncertain cases to Human Review.{" "}
@@ -165,15 +165,15 @@ export default function FinancialComplaintNlpCaseStudyPage() {
           </Section>
 
           <Section id="results" title="Results & Model Performance">
-            <article id="models" aria-labelledby="models-heading" className="grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
-              <div className="space-y-3">
-                <h3 id="models-heading" className="text-xl font-semibold text-foreground">Shared 2024 Benchmark</h3>
-                <p className="leading-relaxed text-body-foreground">
+            <article id="models" aria-labelledby="models-heading" className="grid scroll-mt-24 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
+              <div className="space-y-4">
+                <h3 id="models-heading" className="entry-title text-foreground">Shared 2024 Benchmark</h3>
+                <p className="text-body-foreground">
                   On the same 6,609 complaints, DistilBERT improved classification and recommended more routes.
                   Its routed accuracy was slightly lower and its misroute rate slightly higher.
                 </p>
                 <ComparisonTable historical />
-                <p className="text-sm leading-relaxed text-body-foreground">
+                <p className="support-text text-body-foreground">
                   Macro F1 averages a score that balances precision and recall, giving each category equal weight.
                   Coverage is the share recommended for Auto-Route. Misroute rate is the share of those
                   recommendations that point to the wrong category.
@@ -182,15 +182,15 @@ export default function FinancialComplaintNlpCaseStudyPage() {
               <RoutingOutcomesFigure />
             </article>
 
-            <article id="retrospective" aria-labelledby="retrospective-heading" className="mt-6 grid scroll-mt-24 gap-4 border-t border-border pt-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
-              <div className="space-y-3">
-                <h3 id="retrospective-heading" className="text-xl font-semibold text-foreground">2025 Retrospective Evaluation</h3>
-                <p className="leading-relaxed text-body-foreground">
+            <article id="retrospective" aria-labelledby="retrospective-heading" className="mt-10 grid scroll-mt-24 gap-6 border-t border-border pt-9 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
+              <div className="space-y-4">
+                <h3 id="retrospective-heading" className="entry-title text-foreground">2025 Retrospective Evaluation</h3>
+                <p className="text-body-foreground">
                   Both frozen models weakened on the 30,156-record primary cohort compared with 2024. V2 kept a
                   modest Macro F1 and coverage advantage but showed no routing-risk advantage.
                 </p>
                 <ComparisonTable historical={false} />
-                <p className="text-sm leading-relaxed text-body-foreground">
+                <p className="support-text text-body-foreground">
                   V2 misrouted a higher share of Auto-Route recommendations for Debt Collection and Student Loan.
                   The aggregate scores hide this uneven risk.
                 </p>
@@ -200,7 +200,7 @@ export default function FinancialComplaintNlpCaseStudyPage() {
           </Section>
 
           <Section id="data-design" title="Data & Methodology">
-            <ul id="demonstrates" className="max-w-4xl scroll-mt-24 list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+            <ul id="demonstrates" className="max-w-[72ch] scroll-mt-24 list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
               <li><strong className="text-foreground">Leakage audit.</strong> Normalized text in 3,876 of 9,840 original test rows also appeared in training. I removed conflicting-label groups and repeated same-label extras. The original evaluation is superseded.</li>
               <li><strong className="text-foreground">Group-aware development.</strong> I kept normalized-text groups separate across folds. The corrected 26,433-row development and 6,609-row final-test partitions share no normalized text.</li>
               <li id="routing" className="scroll-mt-24"><strong className="text-foreground">Selective routing.</strong> Each model uses its own development-selected top-score and margin thresholds. These scores are uncalibrated signals, not confidence probabilities. Cases that fail either check go to Human Review.</li>
@@ -209,7 +209,7 @@ export default function FinancialComplaintNlpCaseStudyPage() {
           </Section>
 
           <Section id="decision" title="Business Insights & Recommendations">
-            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+            <ul className="max-w-[72ch] list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
               <li>Retain V1 as the temporally validated benchmark and V2 as the frozen challenger.</li>
               <li>Keep Human Review for uncertain cases and investigate category-level routing risks.</li>
               <li id="model-tradeoffs" className="scroll-mt-24">Weigh predictive performance alongside operating constraints. V2’s serialized artifact was about 79 times as large as V1’s.</li>
@@ -218,7 +218,7 @@ export default function FinancialComplaintNlpCaseStudyPage() {
           </Section>
 
           <Section id="limitations" title="Limitations & Responsible Use">
-            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+            <ul className="max-w-[72ch] list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
               <li>Neither evaluation was a fresh V2 holdout. V1’s results on both samples were already known.</li>
               <li>Exact normalized-text checks miss some paraphrases. Historical sample representativeness, class imbalance, and small categories limit generalization.</li>
               <li>Model scores are uncalibrated. Routing cutoffs are project assumptions without stakeholder approval. DistilBERT truncates longer narratives at 256 tokens.</li>
@@ -227,13 +227,13 @@ export default function FinancialComplaintNlpCaseStudyPage() {
           </Section>
 
           <Section id="evidence" title="Project Resources">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               <CaseAction href={reportUrl} label="Full Project Report" icon={FileText} primary />
               <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} />
               <CaseAction href={sharedEvaluationUrl} label="2024 Model Comparison" icon={BarChart3} />
               <CaseAction href={retrospectiveEvaluationUrl} label="2025 Temporal Evaluation" icon={CalendarRange} />
               <CaseAction href={architectureUrl} label="Model Architecture" icon={Blocks} />            </div>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <ul className="support-text flex flex-wrap gap-x-5 gap-y-2">
               {technicalLinks.map(({ href, label }) => (
                 <li key={href}>
                   <a href={href} className="font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">

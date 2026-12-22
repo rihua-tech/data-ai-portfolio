@@ -19,16 +19,12 @@ export function Section({
   showHeader = true,
 }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-16 px-6 py-12 md:py-16", className)}>
-      <div className={cn("mx-auto max-w-6xl", containerClassName)}>
+    <section id={id} className={cn("scroll-mt-[76px] py-12 md:py-16 lg:py-20", className)}>
+      <div className={cn("page-width", containerClassName)}>
         {showHeader && (
-          <>
-              <h2 className="mb-2 font-mono text-base md:text-lg tracking-widest text-primary uppercase">
-
-              {title}
-            </h2>
-            <div className="mb-8 h-px bg-border" />
-          </>
+          <h2 className="section-title mb-7 flex items-center gap-3 md:mb-8 lg:mb-9 before:h-1.5 before:w-7 before:shrink-0 before:rounded-full before:bg-network sm:gap-5 sm:before:w-14 after:h-px after:flex-1 dark:after:bg-linear-to-r dark:after:from-primary dark:after:to-border">
+            {title}
+          </h2>
         )}
         {children}
       </div>

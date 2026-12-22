@@ -27,7 +27,7 @@ function IntervalPlot({
           <p className="text-sm font-medium text-foreground">{group.label}</p>
           {group.rows.map(({ label, estimate, lower, upper }) => (
             <div key={label ?? group.label}>
-              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 text-xs text-body-foreground">
+              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 text-sm text-body-foreground">
                 {label && <span>{label}</span>}
                 <span className="font-mono">
                   <span className="sr-only">Estimate </span>{format(estimate)}
@@ -44,7 +44,7 @@ function IntervalPlot({
                   />
                 ))}
                 <span
-                  className="absolute top-1/2 -translate-y-1/2 border-y-2 border-primary/70"
+                  className="absolute top-1/2 -translate-y-1/2 border-y-2 border-primary"
                   style={{ left: position(lower), right: `calc(100% - ${position(upper)})` }}
                 />
                 <span
@@ -76,7 +76,7 @@ function Figure({ title, caption, children }: { title: string; caption: string; 
     <figure className="min-w-0 self-start rounded-xl border border-border bg-card p-3 sm:p-5">
       <p className="font-semibold text-foreground">{title}</p>
       {children}
-      <figcaption className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+      <figcaption className="mt-3 border-t border-border pt-4 support-text text-body-foreground">
         {caption}
       </figcaption>
     </figure>

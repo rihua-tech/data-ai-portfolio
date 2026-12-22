@@ -1,7 +1,16 @@
 import type { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { getSiteUrl, siteConfig } from "@/lib/site"
+import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
+
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  weight: "200 900",
+  variable: "--font-inter",
+  display: "swap",
+})
 
 const siteUrl = getSiteUrl()
 
@@ -52,7 +61,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1a1a2e",
+  themeColor: "#f8f5ef",
   width: "device-width",
   initialScale: 1,
 }
@@ -63,9 +72,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

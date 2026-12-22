@@ -3,7 +3,7 @@ import { abstentionFix, answerOutcomes, fixture, percent, strategies } from "./e
 
 const axisTicks = [0, 25, 50, 75, 100]
 const correctColor = "bg-primary"
-const errorColor = "bg-[#eab673]"
+const errorColor = "bg-chart-4"
 
 function Figure({
   id,
@@ -20,7 +20,7 @@ function Figure({
     <figure id={id} className="min-w-0 scroll-mt-24 self-start rounded-xl border border-border bg-card p-3 sm:p-5">
       <p className="font-semibold text-foreground">{title}</p>
       {children}
-      <figcaption className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+      <figcaption className="mt-3 border-t border-border pt-4 support-text text-body-foreground">
         {caption}
       </figcaption>
     </figure>
@@ -35,7 +35,7 @@ export function RecallFigure() {
     >
       <dl className="mt-4 grid gap-3">
         {strategies.map(({ name, recall, ...rest }) => {
-          const color = "highlight" in rest ? "bg-primary" : "bg-slate-400"
+          const color = "highlight" in rest ? "bg-primary" : "bg-chart-2"
           return (
             <div key={name}>
               <dt className="mb-1 text-sm font-medium text-foreground">{name}</dt>
@@ -43,7 +43,7 @@ export function RecallFigure() {
                 <span aria-hidden="true" className="h-3 rounded-sm bg-border/50">
                   <span className={`block h-full rounded-sm ${color}`} style={{ width: `${recall * 100}%` }} />
                 </span>
-                <span className="text-right font-mono text-xs text-body-foreground">
+                <span className="text-right font-mono text-sm text-body-foreground">
                   <span className="sr-only">Recall@5: </span>{percent(recall)}
                 </span>
               </dd>
@@ -75,7 +75,7 @@ export function AnswerOutcomesFigure() {
               <span className={correctColor} style={{ width: `${(correct.count / total) * 100}%` }} />
               <span className={errorColor} style={{ width: `${(error.count / total) * 100}%` }} />
             </div>
-            <dl className="mt-2 grid grid-cols-2 gap-2 text-xs text-body-foreground">
+            <dl className="mt-2 grid grid-cols-2 gap-2 text-sm text-body-foreground">
               {[
                 { ...correct, color: correctColor },
                 { ...error, color: errorColor },
@@ -139,7 +139,7 @@ const branches = [
     ],
     outcomes: [
       { label: "Cited answer", tone: "border-primary/40 bg-primary/10 text-foreground" },
-      { label: "Insufficient evidence → Abstain with no sources or citations", tone: "border-[#eab673]/45 bg-[#eab673]/10 text-[#eab673]" },
+      { label: "Insufficient evidence → Abstain with no sources or citations", tone: "border-chart-4/45 bg-chart-4/10 text-chart-4" },
     ],
   },
   {
@@ -205,7 +205,7 @@ export function ArchitectureFlowFigure() {
           </div>
         ))}
       </div>
-      <p className="mt-3 rounded-md border border-[#eab673]/45 bg-[#eab673]/10 px-2.5 py-1.5 text-sm leading-snug text-[#eab673]">
+      <p className="mt-3 rounded-md border border-chart-4/45 bg-chart-4/10 px-2.5 py-1.5 text-sm leading-snug text-chart-4">
         Out-of-scope requests, such as private contact values or live data, abstain before retrieval or any tool runs.
       </p>
     </Figure>

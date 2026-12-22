@@ -72,7 +72,7 @@ const weeklySeries = [
   { label: "Actual", column: 0, color: "var(--foreground)", width: 2 },
   { label: "XGBoost", column: 1, color: "var(--primary)", width: 2.5 },
   { label: "Previous week", column: 2, color: "var(--muted-foreground)", width: 1.25, dash: "3 3" },
-  { label: "52 weeks earlier", column: 3, color: "#eab673", width: 1.25, dash: "7 4" },
+  { label: "52 weeks earlier", column: 3, color: "var(--chart-4)", width: 1.25, dash: "7 4" },
 ] as const
 
 const chartLink = "font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -96,7 +96,7 @@ function volumeY(count: number) {
 
 export function PermitCategoryFigure() {
   return (
-    <figure className="rounded-xl border border-border bg-card p-3 sm:p-5">
+    <figure className="@container rounded-xl border border-border bg-card p-3 sm:p-5">
       <p className="font-semibold text-foreground">Median processing days by permit type</p>
       <div aria-hidden="true" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-body-foreground">
         <span className="flex items-center gap-2"><span className="h-2 w-4 rounded-sm bg-foreground/75" /> Actual</span>
@@ -104,7 +104,7 @@ export function PermitCategoryFigure() {
       </div>
       <dl className="mt-4 grid gap-3">
         {permitMedians.map(({ type, count, actual, predicted }) => (
-          <div key={type} className="grid min-w-0 gap-1.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center sm:gap-3">
+          <div key={type} className="grid min-w-0 gap-1.5 @min-[25rem]:grid-cols-[11rem_minmax(0,1fr)] @min-[25rem]:items-center @min-[25rem]:gap-3">
             <dt className="text-sm text-foreground">
               {type} <span className="text-muted-foreground">(n={count.toLocaleString("en-US")})</span>
             </dt>
@@ -120,7 +120,7 @@ export function PermitCategoryFigure() {
                       style={{ width: `${(value / 250) * 100}%` }}
                     />
                   </span>
-                  <span className="text-right font-mono text-xs text-body-foreground">
+                  <span className="text-right font-mono text-sm text-body-foreground">
                     <span className="sr-only">{label}: </span>{value.toFixed(1)}
                   </span>
                 </div>
@@ -129,10 +129,10 @@ export function PermitCategoryFigure() {
           </div>
         ))}
       </dl>
-      <div aria-hidden="true" className="mt-2 flex justify-between pr-[3.25rem] font-mono text-xs text-muted-foreground sm:ml-[11.75rem]">
+      <div aria-hidden="true" className="mt-2 flex justify-between pr-[3.25rem] font-mono text-xs text-muted-foreground @min-[25rem]:ml-[11.75rem]">
         {dayTicks.map((tick) => <span key={tick}>{tick}</span>)}
       </div>
-      <figcaption className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+      <figcaption className="mt-3 border-t border-border pt-4 support-text text-body-foreground">
         Study 2, July–December 2024. Group medians don’t show individual prediction ranges.
         {" "}<a className={chartLink} href={`${artifactRoot}/study2/business_insights.md`}>Permit category data</a>
       </figcaption>
@@ -144,7 +144,7 @@ export function WeeklyBacktestFigure() {
   return (
     <figure className="rounded-xl border border-border bg-card p-3 sm:p-5">
       <p className="font-semibold text-foreground">Weekly Building applications in 2025</p>
-      <ul aria-hidden="true" className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-xs text-body-foreground sm:flex sm:flex-wrap sm:gap-x-4 sm:text-sm">
+      <ul aria-hidden="true" className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-sm text-body-foreground sm:flex sm:flex-wrap sm:gap-x-4 sm:text-sm">
         {weeklySeries.map((series) => (
           <li key={series.label} className="flex items-center gap-1.5">
             <svg viewBox="0 0 22 8" className="h-2 w-5 shrink-0">
@@ -191,7 +191,7 @@ export function WeeklyBacktestFigure() {
           />
         ))}
       </svg>
-      <figcaption className="mt-2 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+      <figcaption className="mt-2 border-t border-border pt-4 support-text text-body-foreground">
         52 completed weeks, plotted from the published backtest values.
         {" "}<a className={chartLink} href={`${artifactRoot}/phase4/final_weekly_predictions.md`}>Weekly forecast data</a>
       </figcaption>

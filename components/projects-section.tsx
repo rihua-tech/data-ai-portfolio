@@ -1,70 +1,52 @@
-"use client"
-
+import { ChevronDown } from "lucide-react"
 import { projects } from "@/data/projects"
 import { ProjectCard } from "@/components/ProjectCard"
 import { Section } from "@/components/Section"
 
-export function ProjectsSection() {
-  const featuredProjects = projects
-    .filter((project) => project.homepageFeatured)
-    .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
-  const dataFoundationProjects = projects.filter(
-    (project) =>
-      !project.homepageFeatured &&
-      (project.homepageSection ?? (project.category === "DE" ? "foundations" : undefined)) ===
-        "foundations",
-  )
-  const supportingProjects = projects.filter(
-    (project) =>
-      !project.homepageFeatured &&
-      (project.homepageSection ??
-        (project.category === "DA" || project.category === "DS" ? "supporting" : undefined)) ===
-        "supporting",
-  )
+const featured = projects
+  .filter((project) => project.homepageFeatured)
+  .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
+const foundations = projects.filter(
+  (project) => !project.homepageFeatured && project.homepageSection === "foundations",
+)
+const supporting = projects.filter(
+  (project) => !project.homepageFeatured && project.homepageSection === "supporting",
+)
+
+export function ProjectsSection({ group }: { group: "featured" | "foundations" }) {
+  const isFeatured = group === "featured"
 
   return (
-    <Section id="projects" title="Projects" showHeader={false}>
-      {featuredProjects.length > 0 && (
-        <div className="mb-16 md:mb-20">
-          <h2 className="mb-2 font-mono text-base md:text-lg tracking-widest text-primary uppercase">
-            Featured Data Science &amp; Applied AI Projects
-          </h2>
-          <div className="mb-6 h-px bg-border" />
-          <div className="grid gap-6 lg:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.title} project={project} featuredCompact />
+    <Section
+      id={isFeatured ? "projects" : "foundations"}
+      title={isFeatured ? "Selected Projects" : "Data & Cloud Foundations"}
+      className="bg-muted"
+    >
+      <div className="grid gap-8 md:grid-cols-2 md:gap-x-6 lg:gap-x-9 lg:gap-y-10">
+        {(isFeatured ? featured : foundations).map((project) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            featuredCompact={isFeatured}
+            foundationCompact={!isFeatured && Boolean(project.flowFigure)}
+          />
+        ))}
+      </div>
+      {!isFeatured && supporting.length > 0 && (
+        <details className="group/more mt-9">
+          <summary className="flex min-h-12 w-fit cursor-pointer items-center text-xl font-semibold text-primary hover:underline md:text-[1.375rem]">
+            <h2 className="flex items-center gap-3">
+              Supporting Analytics &amp; Applications
+              <ChevronDown aria-hidden="true" className="shrink-0 group-open/more:rotate-180" />
+            </h2>
+          </summary>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-7 lg:gap-8">
+            {supporting.map((project) => (
+              <ProjectCard key={project.title} project={project} />
             ))}
           </div>
-        </div>
+        </details>
       )}
-
-      <div className="mb-16 md:mb-20">
-        <h2 className="mb-2 font-mono text-base md:text-lg tracking-widest text-primary uppercase">
-          Data &amp; Cloud Foundations
-        </h2>
-        <div className="mb-6 h-px bg-border" />
-        <div className="grid gap-6 lg:grid-cols-2">
-          {dataFoundationProjects.map((project) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              foundationCompact={Boolean(project.flowFigure)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h2 className="mb-2 font-mono text-base md:text-lg tracking-widest text-primary uppercase">
-          Supporting Analytics &amp; Applications
-        </h2>
-        <div className="mb-6 h-px bg-border" />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {supportingProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-      </div>
     </Section>
   )
 }

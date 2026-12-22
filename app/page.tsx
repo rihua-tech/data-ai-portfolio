@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
+import { ExperienceSection, EducationSection } from "@/components/background-sections"
 import { ProjectsSection } from "@/components/projects-section"
 import { SkillsSection } from "@/components/skills-section"
 import { AboutSection } from "@/components/about-section"
@@ -12,7 +13,10 @@ export default function Page() {
       <Navbar />
       <main role="main" className="relative">
         <Hero />
-        <ProjectsSection />
+        <ProjectsSection group="featured" />
+        <ExperienceSection />
+        <EducationSection />
+        <ProjectsSection group="foundations" />
         <SkillsSection />
         <AboutSection />
         <ContactSection />

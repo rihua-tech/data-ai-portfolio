@@ -1,22 +1,15 @@
 import { Section } from "@/components/Section"
 
 const aboutParagraphs = [
-  "I focus on data science, machine learning, and applied AI, with hands-on project experience in statistical inference, A/B testing, predictive modeling, time series forecasting, NLP, and RAG applications. I emphasize rigorous evaluation, reproducibility, and evidence-driven decision-making.",
-  "I am completing an M.S. in Information Technology with a concentration in Data Analytics at Middle Georgia State University (expected December 2026). I also hold an A.A.S. in Website Design and Development.",
-  "My background in software development and cloud data engineering across AWS and Azure enables me to build end-to-end solutions—from data preparation and statistical analysis to model development, evaluation, APIs, and deployed AI applications.",
+  "My background in web development led me to data science and applied AI. I enjoy turning complex data into practical solutions and building applications that people can use.",
+  "I’m particularly interested in how machine learning models perform on new data, how experiments inform decisions, and how AI systems can recognize when they don’t have enough information to answer reliably.",
 ]
 export function AboutSection() {
   return (
-    <Section id="about" title="About" className="py-8 text-left md:py-10">
-      <div className="space-y-4">
-        {aboutParagraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="max-w-[80ch] text-pretty text-base leading-8 text-body-foreground md:text-lg"
-          >
-            {paragraph}
-          </p>
-        ))}
+    <Section id="about" title="About" className="bg-muted">
+      <div className="grid gap-6 lg:grid-cols-[9fr_11fr] lg:gap-14">
+        <p className="lead-text text-balance lg:font-medium">{aboutParagraphs[0]}</p>
+        <p className="lead-text text-balance lg:text-[1.1875rem]">{aboutParagraphs[1]}</p>
       </div>
     </Section>
   )

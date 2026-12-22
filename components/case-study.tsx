@@ -2,9 +2,21 @@ import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
-import { CheckCircle2, ExternalLink } from "lucide-react"
+import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+
+export function CaseReturnLink({ section }: { section: "projects" | "foundations" }) {
+  return (
+    <Link
+      href={`/#${section}`}
+      className="mb-4 inline-flex min-h-11 items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-foreground hover:underline"
+    >
+      <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+      {section === "projects" ? "Back to Selected Projects" : "Back to Data & Cloud Foundations"}
+    </Link>
+  )
+}
 
 export function CaseSurface({
   children,
@@ -16,7 +28,7 @@ export function CaseSurface({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card/80 p-5 transition-colors hover:border-primary/25 sm:p-6",
+        "rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/25 sm:p-6",
         className,
       )}
     >
@@ -109,7 +121,7 @@ export function MetricGrid({
           </p>
           <p className="mt-2 font-medium text-foreground">{metric.label}</p>
           {metric.detail && (
-            <p className="mt-1 text-sm leading-relaxed text-body-foreground">
+            <p className="mt-1 support-text text-body-foreground">
               {metric.detail}
             </p>
           )}
@@ -133,7 +145,7 @@ export function FigurePanel({
   caption: string
 }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-border bg-white">
+    <figure className="overflow-hidden rounded-2xl border border-border bg-card">
       <Image
         src={src}
         alt={alt}
@@ -142,7 +154,7 @@ export function FigurePanel({
         className="h-auto w-full"
         sizes="(max-width: 768px) 100vw, 1100px"
       />
-      <figcaption className="border-t border-slate-200 bg-slate-50 px-5 py-3 text-sm leading-relaxed text-slate-700">
+      <figcaption className="border-t border-border bg-muted px-5 py-3 support-text text-body-foreground">
         {caption}
       </figcaption>
     </figure>
@@ -168,12 +180,9 @@ export function CaseStudySection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-24 space-y-3 border-t border-border py-6 sm:py-8", className)}
+      className={cn("case-section", className)}
     >
-      <h2
-        id={`${id}-heading`}
-        className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-      >
+      <h2 id={`${id}-heading`}>
         {title}
       </h2>
       {children}
@@ -209,7 +218,7 @@ export function CaseFigure({
       {title && <p className="mb-3 font-semibold text-foreground">{title}</p>}
       {children}
       {caption && (
-        <figcaption className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+        <figcaption className="mt-3 border-t border-border pt-3 support-text text-body-foreground">
           {caption}
         </figcaption>
       )}
@@ -241,7 +250,7 @@ export function CaseScrollableFigure({
       >
         <div className="min-w-[640px] sm:min-w-0">{children}</div>
       </div>
-      <p className="text-right font-mono text-[11px] tracking-wide text-muted-foreground sm:hidden" aria-hidden="true">
+      <p className="text-right text-sm text-muted-foreground sm:hidden" aria-hidden="true">
         Scroll →
       </p>
     </div>
@@ -268,7 +277,7 @@ export function CaseProofThumbnail({
         href={src}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block h-full overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="group block h-full overflow-hidden rounded-xl border border-input bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <span className="relative block aspect-[16/10] overflow-hidden bg-secondary">
           <Image
@@ -281,12 +290,12 @@ export function CaseProofThumbnail({
           />
         </span>
         <span className="block p-3">
-          <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+          <span className="flex items-center gap-1.5 text-base font-semibold text-foreground">
             {title}
             <ExternalLink className="size-3.5 text-primary" aria-hidden="true" />
             <span className="sr-only">(opens full-size screenshot)</span>
           </span>
-          <span className="mt-1 block text-sm leading-snug text-body-foreground">{caption}</span>
+          <span className="mt-2 block support-text text-body-foreground">{caption}</span>
         </span>
       </a>
     </li>
@@ -302,7 +311,7 @@ export function CaseBulletList({ items }: { items: string[] }) {
             className="mt-0.5 size-5 shrink-0 text-primary"
             aria-hidden="true"
           />
-          <span className="text-[15px] leading-relaxed sm:text-base">{item}</span>
+          <span className="reading-text">{item}</span>
         </li>
       ))}
     </ul>
