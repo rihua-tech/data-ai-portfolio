@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { ArrowLeft, Github, ShieldCheck } from "lucide-react"
+import { Github, ShieldCheck } from "lucide-react"
 import {
   CaseAction,
+  CaseReturnLink,
   CaseFigure,
   CaseProofThumbnail,
   CaseScrollableFigure,
@@ -135,47 +135,40 @@ export default function NYC311CaseStudyPage() {
   return (
     <>
       <Navbar />
-      <main className="relative">
-        <section id="summary" className="relative scroll-mt-24 px-4 pt-9 pb-6 sm:px-6 sm:pt-12 sm:pb-8">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.13),transparent_45%)]" />
+      <main className="reading-text relative">
+        <section id="summary" className="relative scroll-mt-24 bg-muted px-5 py-10 sm:px-6 md:py-12 lg:py-16">
           <div className="relative mx-auto max-w-6xl">
-            <Link
-              href="/#projects"
-              className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              Back to projects
-            </Link>
-            <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">Data Engineering Case Study</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+            <CaseReturnLink section="foundations" />
+            <p className="text-sm font-semibold tracking-[0.1em] text-primary uppercase">Data Engineering Case Study</p>
+            <h1 className="mt-3 text-[clamp(2rem,4vw,3.25rem)]/[1.15] font-bold tracking-tight text-balance text-foreground">
               NYC 311 Service Requests Lakehouse
             </h1>
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-body-foreground">
+            <p className="lead-text mt-5">
               Can raw NYC 311 API data become reliable, analytics-ready tables on Azure? I built a medallion lakehouse
               that lands data with Data Factory and processes it in Databricks into Delta bronze, silver, and gold
               tables, verified through recorded cloud runs.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="support-text mt-5 text-muted-foreground">
               Cloud-proven ADF → Databricks path · Power BI report planned
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-primary/80">
+            <p className="mt-2 support-text text-primary">
               Azure Data Factory · ADLS Gen2 · Azure Databricks · PySpark · Delta Lake · SQL · pytest · GitHub Actions
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-3">
               <CaseAction href={repoUrl} label="GitHub Repository" icon={Github} primary />
               <CaseAction href="#execution-proof" label="Execution Proof" icon={ShieldCheck} />
             </div>
           </div>
         </section>
 
-        <div className="mx-auto max-w-[75rem] px-4 sm:px-6">
+        <div className="mx-auto max-w-[75rem] px-5 sm:px-6">
           <CaseStudySection id="overview" title="Overview">
-            <p className="max-w-3xl leading-relaxed text-body-foreground">
+            <p className="max-w-[72ch] text-body-foreground">
               NYC 311 service requests show how city issues are reported, routed, and resolved across agencies and
               locations. The lakehouse turns raw API extracts into reusable Delta tables and marts that answer four
               operational questions:
             </p>
-            <ul className="grid max-w-3xl list-disc gap-x-8 gap-y-1 pl-5 leading-relaxed text-body-foreground marker:text-primary sm:grid-cols-2">
+            <ul className="grid max-w-[72ch] list-disc gap-x-8 gap-y-1 pl-5 text-body-foreground marker:text-primary sm:grid-cols-2">
               {keyQuestions.map((question) => (
                 <li key={question}>{question}</li>
               ))}
@@ -183,8 +176,8 @@ export default function NYC311CaseStudyPage() {
           </CaseStudySection>
 
           <CaseStudySection id="architecture" title="Architecture">
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
-              <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
+              <ul className="list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
                 <li>
                   <strong className="text-foreground">Landing.</strong> Data Factory calls the NYC 311 REST API for a
                   bounded time window and lands raw JSON in ADLS Gen2.
@@ -229,12 +222,12 @@ export default function NYC311CaseStudyPage() {
               {medallionLayers.map(({ name, detail, tables }) => (
                 <li key={name} className="min-w-0 rounded-xl border border-border bg-card p-4">
                   <p className="font-semibold text-foreground">{name}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-body-foreground">{detail}</p>
+                  <p className="mt-1 support-text text-body-foreground">{detail}</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`${name} tables`}>
                     {tables.map((table) => (
                       <li
                         key={table}
-                        className="max-w-full break-all rounded-md bg-secondary px-2 py-0.5 font-mono text-xs text-secondary-foreground"
+                        className="max-w-full break-all rounded-md bg-secondary px-2.5 py-1 font-mono text-sm text-secondary-foreground"
                       >
                         {table}
                       </li>
@@ -243,7 +236,7 @@ export default function NYC311CaseStudyPage() {
                 </li>
               ))}
             </ul>
-            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+            <ul className="max-w-[72ch] list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
               <li>
                 <strong className="text-foreground">Marts.</strong> Daily request volume; closed requests and average
                 resolution hours by agency and complaint type; and open requests by status and agency per snapshot date.
@@ -256,7 +249,7 @@ export default function NYC311CaseStudyPage() {
           </CaseStudySection>
 
           <CaseStudySection id="data-quality" title="Data Quality & Testing">
-            <ul className="max-w-4xl list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+            <ul className="max-w-[72ch] list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
               <li>
                 <strong className="text-foreground">Reusable checks.</strong> Python helpers for null, duplicate,
                 schema, and row-count checks.
@@ -281,13 +274,13 @@ export default function NYC311CaseStudyPage() {
             <Tabs defaultValue="milestone-11" className="gap-4">
               <TabsList
                 aria-label="Execution proof milestones"
-                className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-card/60 p-1 sm:w-fit"
+                className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-card p-1 sm:w-fit"
               >
                 {milestones.map(({ value, label }) => (
                   <TabsTrigger
                     key={value}
                     value={value}
-                    className="flex-none rounded-lg px-3 py-2 text-sm text-muted-foreground data-[state=active]:border-primary/25 data-[state=active]:bg-primary/10 data-[state=active]:text-foreground"
+                    className="min-h-11 max-w-full flex-none rounded-lg px-3 py-2 text-base whitespace-normal text-muted-foreground data-[state=active]:border-primary data-[state=active]:bg-primary/10 data-[state=active]:text-foreground"
                   >
                     {label}
                   </TabsTrigger>
@@ -298,10 +291,10 @@ export default function NYC311CaseStudyPage() {
                 <TabsContent
                   key={value}
                   value={value}
-                  className="space-y-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="space-y-5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
-                  <h3 className="text-xl font-semibold text-foreground">{title}</h3>
-                  <p className="max-w-3xl leading-relaxed text-body-foreground">{summary}</p>
+                  <h3 className="entry-title text-foreground">{title}</h3>
+                  <p className="max-w-[72ch] text-body-foreground">{summary}</p>
                   <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {shots.map((shot) => (
                       <CaseProofThumbnail
@@ -312,7 +305,7 @@ export default function NYC311CaseStudyPage() {
                       />
                     ))}
                   </ul>
-                  <p className="text-sm">
+                  <p className="support-text">
                     <a href={`${treeUrl}/${folder}`} className={linkClass}>
                       All {short} screenshots
                     </a>
@@ -320,7 +313,7 @@ export default function NYC311CaseStudyPage() {
                 </TabsContent>
               ))}
             </Tabs>
-            <p className="text-sm leading-relaxed text-body-foreground">
+            <p className="support-text text-body-foreground">
               Steps to run and verify each stage are in the{" "}
               <a href={`${blobUrl}/docs/runbooks/pipeline-runbook.md`} className={linkClass}>
                 pipeline runbook
@@ -331,9 +324,9 @@ export default function NYC311CaseStudyPage() {
 
           <CaseStudySection id="scope" title="Scope & Next Steps">
             <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-              <div className="space-y-2">
+              <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">Current scope</h3>
-                <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+                <ul className="list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
                   <li>Cloud path: Data Factory raw landing, Databricks handoff, and ADLS-backed Delta processing.</li>
                   <li>
                     Power BI: <a href={`${blobUrl}/powerbi/metrics-definition.md`} className={linkClass}>metric definitions</a>{" "}
@@ -344,9 +337,9 @@ export default function NYC311CaseStudyPage() {
                   <li>Backlog: the snapshot mart approximates open requests; status history is not modeled.</li>
                 </ul>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">Next steps</h3>
-                <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body-foreground marker:text-primary">
+                <ul className="list-disc space-y-3 pl-5 text-body-foreground marker:text-primary">
                   <li>Deployment automation, monitoring, and alerting.</li>
                   <li>Full infrastructure as code for Data Factory and Databricks.</li>
                   <li>Automated backfill and replay.</li>
@@ -355,7 +348,7 @@ export default function NYC311CaseStudyPage() {
               </div>
             </div>
             <nav aria-label="Repository contents" className="pt-2">
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <ul className="support-text flex flex-wrap gap-x-5 gap-y-2">
                 {repoLinks.map(({ label, href }) => (
                   <li key={href}>
                     <a href={href} className={linkClass}>

@@ -79,6 +79,7 @@ function ProjectActions({ project, primaryAction }: {
   project: PortfolioProject
   primaryAction?: ProjectActionKey
 }) {
+  const liveLabel = project.liveLabel ?? "Live"
   const actions: Record<
     ProjectActionKey,
     { href?: string; label: string; icon: LucideIcon; ariaLabel: string }
@@ -151,9 +152,9 @@ function ProjectActions({ project, primaryAction }: {
     },
     live: {
       href: project.liveUrl,
-      label: project.liveLabel ?? "Live",
+      label: liveLabel,
       icon: ExternalLink,
-      ariaLabel: `Open the live experience for ${project.title}`,
+      ariaLabel: `${liveLabel}: ${project.title}`,
     },
     comingSoon: {
       href: "#",
@@ -199,7 +200,7 @@ function ProjectStatusBadge({ status }: { status?: string }) {
   }
 
   return (
-    <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/10 px-2 py-0.5 text-[0.65rem] font-medium tracking-wider text-primary uppercase">
+    <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-badge px-2 py-0.5 text-xs font-medium tracking-wider text-secondary-foreground uppercase">
       {status}
     </span>
   )
@@ -219,36 +220,31 @@ function ProjectVisual({
       <Image
         src={project.image}
         alt={project.imageAlt ?? `${project.title} project thumbnail`}
+        loading={featuredCompact && (project.featuredOrder ?? Infinity) <= 2 ? "eager" : "lazy"}
         fill
         className={cn(
-          featuredCompact
-            ? project.imageFit === "contain"
-              ? "object-contain object-center transition-transform duration-500 group-hover:scale-[1.015]"
-              : "object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            : project.imageFit === "contain"
-              ? "object-contain object-center transition-transform duration-500 group-hover:scale-[1.015]"
-              : cn(
-                  "object-cover transition-transform duration-500",
-                  featured
-                    ? "object-center group-hover:scale-[1.02] min-[1100px]:object-contain"
-                    : "group-hover:scale-105",
-                ),
+          "object-center",
+          project.imageFit === "contain" ? "object-contain" : "object-cover",
+          !featuredCompact && project.imageFit !== "contain" && [
+            "motion-safe:transition-transform duration-500",
+            featured
+              ? "motion-safe:group-hover:scale-[1.02] min-[1100px]:object-contain"
+              : "motion-safe:group-hover:scale-105",
+          ],
         )}
         sizes={
           featured
             ? "(max-width: 1099px) 100vw, 56vw"
-            : featuredCompact
-              ? "(max-width: 1023px) calc(100vw - 3rem), (max-width: 1200px) 50vw, 564px"
-              : "(max-width: 768px) 100vw, 33vw"
+            : "(max-width: 767px) 100vw, (max-width: 1472px) 50vw, 690px"
         }
       />
     )
   }
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(34,211,238,0.18),transparent_32%),linear-gradient(135deg,var(--card),var(--secondary))]">
+    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_20%_20%,color-mix(in_srgb,var(--network)_18%,transparent),transparent_32%),linear-gradient(135deg,var(--card),var(--secondary))]">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:32px_32px] opacity-60" />
-      <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary/25 bg-background/45 shadow-[0_0_60px_rgba(34,211,238,0.16)]">
+      <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary/25 bg-background/45 shadow-[0_0_60px_color-mix(in_srgb,var(--network)_16%,transparent)]">
         <Database className="size-12 text-primary" />
       </div>
       <div className="absolute left-8 top-8 grid size-12 place-items-center rounded-lg border border-border/80 bg-card/70 text-primary">
@@ -269,6 +265,7 @@ export function ProjectCard({
   className,
 }: ProjectCardProps) {
   const compact = featuredCompact || foundationCompact
+  const supporting = project.homepageSection === "supporting"
   const homepageHighlights = project.highlights.slice(
     0,
     project.homepageHighlightLimit ?? project.highlights.length,
@@ -297,7 +294,7 @@ export function ProjectCard({
                   "relative w-full overflow-hidden",
                   project.imageAspect === "4:3"
                     ? "aspect-[4/3] p-2 md:p-2"
-                    : "aspect-video bg-black min-[1100px]:aspect-[3/2]",
+                    : "aspect-video bg-[#07111d] min-[1100px]:aspect-[3/2]",
                 )}
               >
                 {project.imageAspect === "4:3" ? (
@@ -317,13 +314,13 @@ export function ProjectCard({
           <div className="flex flex-col justify-center gap-4 p-5 sm:p-6 min-[1100px]:gap-5 min-[1100px]:p-7 xl:p-8">
             <div>
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <p className="text-xs font-medium tracking-wider text-primary uppercase">
+                <p className="rounded-full bg-badge px-3 py-1 text-xs leading-normal font-bold tracking-[0.085em] uppercase dark:text-primary">
                   {project.featuredLabel ?? project.topLabel ?? "Data Engineering"}
                 </p>
                 <ProjectStatusBadge status={project.status} />
               </div>
               <h3 className="text-2xl font-bold text-foreground">{project.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-body-foreground sm:text-base">
+              <p className="reading-text">
                 {project.subtitle}
               </p>
             </div>
@@ -362,34 +359,44 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/30",
+        "group flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-border bg-card shadow-[0_6px_20px_rgb(0_0_0/0.04)] transition-colors hover:border-primary/60 dark:hover:border-primary/70",
         compact && "h-full",
+        // Supporting cards share the same rows except for the metrics row.
+        compact && "md:row-span-7 md:grid md:grid-rows-subgrid md:gap-y-0",
+        // Keep text and surface colors in sync when reopening after a theme switch.
+        supporting && "transition-[border-color] md:row-span-6 md:grid md:grid-rows-subgrid md:gap-y-0",
         className,
       )}
     >
       <div className={cn(
         "relative overflow-hidden",
         compact ? "aspect-[12/5] border-b border-border bg-[#07111d]" : "aspect-video bg-secondary",
+        supporting && "md:aspect-[2/1]",
       )}>
         {foundationCompact && project.flowFigure ? (
           <FoundationFlowFigure
             figure={project.flowFigure}
-            className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.015]"
+            className="absolute inset-0"
           />
         ) : (
           <ProjectVisual project={project} featuredCompact={compact} />
         )}
-        {!compact && (
+        {!compact && !supporting && (
           <div className="absolute inset-0 bg-gradient-to-t from-card/40 to-transparent" />
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="space-y-3">
+      <div className={cn(
+        "flex min-w-0 flex-1 flex-col p-5",
+        compact && "sm:p-6 xl:p-8",
+        compact && "md:row-span-6 md:grid md:grid-rows-subgrid md:gap-y-0",
+        supporting && "md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0 md:p-6 lg:p-7",
+      )}>
+        <div className={cn("space-y-3", (compact || supporting) && "md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0")}>
           {(project.featuredLabel || project.topLabel || project.status) && (
             <div className="flex flex-wrap items-center gap-2">
               {(project.featuredLabel || project.topLabel) && (
-                <p className="text-xs font-medium tracking-wider text-primary uppercase">
+                <p className="rounded-full bg-badge px-3 py-1 text-xs leading-normal font-bold tracking-[0.085em] uppercase dark:text-primary">
                   {project.featuredLabel ?? project.topLabel}
                 </p>
               )}
@@ -398,34 +405,34 @@ export function ProjectCard({
           )}
           <h3
             className={cn(
-              "font-semibold text-foreground",
-              featuredCompact ? "text-xl" : "text-lg",
+              "font-bold tracking-tight text-pretty text-foreground",
+              compact ? "text-2xl/[1.3] lg:text-[1.75rem]" : "text-[1.4375rem]/[1.3]",
             )}
           >
             {project.title}
           </h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-body-foreground sm:text-base">
+          <p className={cn("reading-text", supporting && "leading-[1.65] text-pretty")}>
             {project.subtitle}
           </p>
         </div>
 
         {featuredCompact && project.featuredMetrics && (
-          <div className="mt-4 border-y border-border py-3">
-            <dl className="grid grid-cols-2 gap-x-4">
+          <div className="@container mt-5 border-y border-border py-5 lg:mt-6">
+            <dl className="grid gap-x-6 gap-y-4 @min-[24rem]:grid-cols-2">
               {project.featuredMetrics.results.map(({ value, label, context }) => (
                 <div key={label} className="flex min-w-0 flex-col">
-                  <dt className="mt-1 text-sm font-medium leading-snug text-foreground">{label}</dt>
-                  <dd className="order-first font-mono text-lg font-semibold leading-tight tracking-tight text-primary sm:text-xl">
+                  <dt className="metric-label mt-1.5 text-foreground">{label}</dt>
+                  <dd className="metric-value order-first text-primary">
                     {value}
                   </dd>
                   {context && (
-                    <dd className="mt-1 text-sm leading-snug text-body-foreground">{context}</dd>
+                    <dd className="support-text mt-1.5 text-muted-foreground">{context}</dd>
                   )}
                 </div>
               ))}
             </dl>
             {project.featuredMetrics.context && (
-              <p className="mt-2 text-sm leading-snug text-body-foreground">
+              <p className="support-text mt-3 text-muted-foreground">
                 {project.featuredMetrics.context}
               </p>
             )}
@@ -433,13 +440,13 @@ export function ProjectCard({
         )}
 
         {foundationCompact && project.proofPoints && project.proofPoints.length > 0 && (
-          <ul className="mt-4 grid gap-x-5 gap-y-2.5 sm:grid-cols-2" aria-label="Engineering proof">
+          <ul className="mt-5 grid gap-x-6 gap-y-4 border-y py-5 lg:mt-6 lg:grid-cols-2" aria-label="Engineering proof">
             {project.proofPoints.slice(0, 2).map(({ label, detail }) => (
               <li key={label} className="flex min-w-0 items-start gap-2">
                 <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary/80" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium leading-snug text-foreground">{label}</p>
-                  <p className="mt-0.5 text-sm leading-snug text-body-foreground">{detail}</p>
+                  <p className="metric-label text-foreground">{label}</p>
+                  <p className="support-text mt-1.5 text-muted-foreground">{detail}</p>
                 </div>
               </li>
             ))}
@@ -461,19 +468,24 @@ export function ProjectCard({
         )}
 
         {project.stack.length > 0 && (
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
+          <div className={cn(
+            // Inline tags let the browser balance lines without stretching individual labels.
+            "mt-5 lg:mt-6",
+            foundationCompact ? "flex flex-wrap content-start gap-2" : "-mr-2 -mb-2 text-balance",
+          )}>
             {(featuredCompact ? project.stack.slice(0, 6) : project.stack).map((tech) => (
-              <Tag key={tech}>{tech}</Tag>
+              <Tag key={tech} className={foundationCompact ? undefined : "mr-2 mb-2 max-w-[calc(100%-0.5rem)] align-top"}>
+                {tech}
+              </Tag>
             ))}
           </div>
         )}
 
-        <div
-          className={cn(
-            "flex flex-wrap items-center gap-2",
-            compact ? "mt-auto pt-4" : "mt-4",
-          )}
-        >
+        <div className={cn(
+          "flex flex-wrap content-start items-center gap-2.5 pt-5 lg:gap-3 lg:pt-6",
+          supporting && "[&>a]:transition-[border-color] md:max-lg:[&>a]:px-2 md:max-lg:[&>a]:text-[0.9375rem]",
+          !compact && !supporting && "mt-auto",
+        )}>
           <ProjectActions
             project={project}
             primaryAction={compact ? project.primaryCardAction ?? "caseStudy" : undefined}

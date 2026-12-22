@@ -1,85 +1,84 @@
 import Image from "next/image"
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
-import { ResumeMenu } from "@/components/resume-menu"
-import { Button } from "@/components/ui/button"
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react"
+import { HeroVisual } from "@/components/hero-visual"
+import { NeuralArt } from "@/components/neural-art"
+import { EMAIL_HREF } from "@/lib/contact"
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/rihua/"
-const EMAIL_ADDRESS = "rihuavan@gmail.com"
-const EMAIL_SUBJECT = "Data Scientist Opportunity"
-const EMAIL_HREF = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`
 
 export function Hero() {
   return (
-    <section className="relative flex items-center justify-center px-6 pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-10 lg:pb-10">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 text-center lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:text-left">
-        <div className="min-w-0">
-          <div className="mb-5 flex justify-center lg:justify-start">
-            <p className="rounded-full border border-border bg-background/70 px-3 py-1.5 text-balance font-mono text-xs font-medium tracking-[0.28em] text-primary uppercase shadow-sm backdrop-blur-sm sm:px-4">
-              {"EXPERIMENTATION •\u00a0TIME SERIES FORECASTING •\u00a0NLP •\u00a0RAG"}
-            </p>
-          </div>
-
-          <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight text-foreground md:text-[2.75rem] xl:text-[3rem]">
-            Data Scientist building reliable
-            <br className="hidden lg:block" />{" "}
-            ML and applied AI systems
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-body-foreground lg:mx-0">
-            I use statistical inference, experimentation, forecasting, and predictive modeling to
-            support data-driven decisions. I build and evaluate NLP and RAG applications with a
-            focus on reliability and reproducibility.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start [&>a]:min-h-11">
-            <Button asChild size="lg">
-              <a href="#projects">
-                <ArrowDown className="size-4" aria-hidden="true" />
-                View Projects
-              </a>
-            </Button>
-            <ResumeMenu />
-            <Button asChild variant="outline" size="lg">
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                <Linkedin className="size-4" aria-hidden="true" />
-                LinkedIn
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href="https://github.com/rihua-tech" target="_blank" rel="noopener noreferrer">
-                <Github className="size-4" aria-hidden="true" />
-                GitHub
-              </a>
-            </Button>
-            <Button asChild variant="link" size="lg" className="text-muted-foreground hover:text-primary">
-              <a href={EMAIL_HREF} target="_blank" rel="noopener noreferrer">
-                <Mail className="size-4" aria-hidden="true" />
-                Email me
-              </a>
-            </Button>
-          </div>
+    <section aria-labelledby="intro" className="hero page-width grid items-center gap-y-6 py-8 md:grid-cols-[53%_47%] md:max-lg:py-12">
+      <div className="@container min-w-0">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground sm:gap-x-6 sm:text-base">
+          <span className="inline-flex items-center gap-2 rounded-full bg-badge px-3.5 py-1.5 text-foreground">
+            <span className="size-2.5 rounded-full bg-primary" />
+            Open to work
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <MapPin className="size-5" aria-hidden="true" /> Atlanta Metro, GA
+          </span>
         </div>
-
-        <div className="relative mx-auto flex size-40 justify-center lg:size-[216px]">
-          <div className="absolute inset-2 rounded-full bg-primary/10 blur-2xl" aria-hidden="true" />
-          <Image
-            src="/profile/rihua-headshot.jpg"
-            alt="Portrait of Rihua Van Steenburgh"
-            width={720}
-            height={880}
-            sizes="(min-width: 1024px) 216px, 160px"
-            className="relative size-full rounded-full border border-primary/25 object-cover object-center shadow-[0_0_32px_rgba(45,212,191,0.10)]"
-          />
+        <p className="mt-5 text-xl/normal font-medium sm:text-2xl lg:mt-6 xl:text-[1.625rem]">
+          Hi, I’m <span className="text-primary">Rihua</span>.
+        </p>
+        <h1 id="intro" className="mt-3 text-[clamp(2.25rem,11vw,3rem)]/[1.11] font-bold tracking-[-0.035em] text-balance md:text-[clamp(2.5rem,8.75cqi,4.25rem)] lg:mt-4">
+          I turn data into decisions people can <span className="text-primary">trust.</span>
+        </h1>
+        <p className="mt-5 text-[clamp(1.25rem,4.2cqi,2rem)]/[1.3] font-semibold tracking-tight lg:mt-6">
+          Data Scientist{" "}
+          <span className="hidden font-normal text-muted-foreground @min-[30rem]:inline">| </span>
+          <span className="block text-balance @min-[30rem]:inline">Applied AI &amp; Machine Learning</span>
+        </p>
+        <p className="lead-text mt-4 text-[1.0625rem] leading-[1.65] md:pr-6 lg:pr-8 lg:text-[1.25rem]">
+          I build predictive models and AI applications, with a focus on experimentation,
+          forecasting, natural language processing (NLP), and retrieval-augmented generation (RAG).
+        </p>
+        <p className="mt-4 text-base/normal font-[450] text-balance text-muted-foreground lg:text-[1.0625rem] xl:text-lg">
+          M.S. in Information Technology (Data Analytics){" "}
+          <span className="block whitespace-nowrap @min-[31rem]:inline">
+            <span className="hidden @min-[31rem]:inline">· </span>GPA 4.0
+          </span>
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 max-[360px]:gap-x-1 lg:mt-8 lg:gap-x-4">
+          <a
+            href="#projects"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[14px] bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary-hover max-[360px]:gap-1 max-[360px]:px-2 max-[360px]:text-[0.9375rem] lg:mr-2 lg:min-h-14 lg:gap-3 lg:px-8 lg:text-lg"
+          >
+            View projects <ArrowRight className="size-5 sm:size-6" aria-hidden="true" />
+          </a>
+          <div className="flex flex-wrap gap-1 max-[360px]:gap-0 lg:gap-3">
+            {[
+              { label: "LinkedIn", href: LINKEDIN_URL, Icon: Linkedin },
+              { label: "GitHub", href: "https://github.com/rihua-tech", Icon: Github },
+              { label: "Email me", href: EMAIL_HREF, Icon: Mail },
+            ].map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                target={href === EMAIL_HREF ? undefined : "_blank"}
+                rel={href === EMAIL_HREF ? undefined : "noopener noreferrer"}
+                className="grid size-11 place-items-center rounded-xl border border-transparent hover:bg-secondary hover:text-primary lg:size-[3.25rem] dark:border-input"
+              >
+                <Icon className="size-6 lg:size-7" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
+      <HeroVisual>
+        <NeuralArt />
+        <Image
+          src="/profile/rihua-headshot.jpg"
+          alt="Portrait of Rihua Van Steenburgh"
+          width={1254}
+          height={1254}
+          preload
+          sizes="(min-width: 1472px) 410px, (min-width: 768px) 29vw, (min-width: 480px) 272px, 62vw"
+          className="hero-portrait rounded-full border-[6px] border-card bg-secondary object-cover object-[50%_30%] shadow-[0_10px_38px_var(--primary)] shadow-primary/10 dark:border-primary/60 dark:shadow-[0_0_54px_var(--primary)] dark:shadow-primary/10"
+        />
+      </HeroVisual>
     </section>
   )
 }

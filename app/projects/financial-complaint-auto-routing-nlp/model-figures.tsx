@@ -3,13 +3,13 @@ import { percent, selectedCategoryRisk, sharedBenchmark, sharedRows } from "./ev
 
 const outcomes = [
   { key: "correct", name: "Correct routes", color: "bg-primary" },
-  { key: "incorrect", name: "Incorrect routes", color: "bg-[#eab673]" },
-  { key: "review", name: "Human Review", color: "bg-slate-500" },
+  { key: "incorrect", name: "Incorrect routes", color: "bg-chart-4" },
+  { key: "review", name: "Human Review", color: "bg-chart-2" },
 ] as const
 
 const models = [
   { name: "V1", color: "bg-primary" },
-  { name: "V2", color: "bg-slate-400" },
+  { name: "V2", color: "bg-chart-2" },
 ] as const
 
 const riskScale = [0, 10, 20, 30, 40]
@@ -30,7 +30,7 @@ function Figure({
     <figure id={id} className="min-w-0 scroll-mt-24 self-start rounded-xl border border-border bg-card p-3 sm:p-5">
       <p className="font-semibold text-foreground">{title}</p>
       {children}
-      <figcaption className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-body-foreground">
+      <figcaption className="mt-3 border-t border-border pt-4 support-text text-body-foreground">
         {caption}
       </figcaption>
     </figure>
@@ -52,7 +52,7 @@ export function RoutingOutcomesFigure() {
                 <span key={key} className={color} style={{ width: `${(model[key] / sharedRows) * 100}%` }} />
               ))}
             </div>
-            <dl className="mt-2 grid grid-cols-3 gap-2 text-xs text-body-foreground">
+            <dl className="mt-2 grid grid-cols-3 gap-2 text-sm text-body-foreground">
               {outcomes.map(({ key, name, color }) => (
                 <div key={key}>
                   <dt className="flex items-baseline gap-1.5">
@@ -97,7 +97,7 @@ export function MisrouteRiskFigure() {
                   <span aria-hidden="true" className="h-2 rounded-sm bg-border/50">
                     <span className={`block h-full rounded-sm ${color}`} style={{ width: `${(rates[i] / riskMax) * 100}%` }} />
                   </span>
-                  <span className="text-right font-mono text-xs text-body-foreground">
+                  <span className="text-right font-mono text-sm text-body-foreground">
                     <span className="sr-only">{model} misroute rate: </span>{rates[i].toFixed(2)}%
                   </span>
                 </div>

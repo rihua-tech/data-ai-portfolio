@@ -50,7 +50,7 @@ export interface PortfolioProject {
   }
   flowFigure?: FoundationFlowFigureKey
   proofPoints?: { label: string; detail: string }[]
-  /** Overrides the category-based homepage section for non-featured projects. */
+  /** Explicit homepage placement for non-featured projects. */
   homepageSection?: "foundations" | "supporting"
   homepageHighlightLimit?: number
   showHighlights?: boolean
@@ -62,6 +62,7 @@ export const projects: PortfolioProject[] = [
   {
     category: "DE",
     homepageFeatured: false,
+    homepageSection: "foundations",
     featuredLabel: "AZURE DATA ENGINEERING",
     title: "NYC 311 Service Requests Lakehouse",
     subtitle:
@@ -102,6 +103,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     category: "DE",
+    homepageSection: "foundations",
     topLabel: "AWS DATA ENGINEERING",
     title: "Cloud Flight Fare Pipeline",
     subtitle:
@@ -230,7 +232,7 @@ export const projects: PortfolioProject[] = [
     topLabel: "Applied AI & RAG",
     title: "CivicLens RAG Operations Copilot",
     subtitle:
-      "Deployed an NYC 311 RAG copilot with hybrid retrieval, validated citations, and bounded analytics workflows that can run through optional LangGraph orchestration.",
+      "Built and deployed a RAG application for NYC 311 service requests using hybrid retrieval, citation validation, and controlled analytics workflows.",
     image: "/projects/featured-covers/civiclens-rag-architecture-simplified.svg",
     imageAlt:
       "Simplified grounded RAG workflow: query, hybrid retrieval over NYC 311 sources, LLM, citation validation, and cited answer. Safe abstention applies when evidence is insufficient.",
@@ -303,6 +305,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     category: "DS",
+    homepageSection: "supporting",
     topLabel: "DATA SCIENCE",
     title: "Flight Price Analytics",
     subtitle:
@@ -317,6 +320,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     category: "DA",
+    homepageSection: "supporting",
     topLabel: "DATA ANALYTICS",
     title: "Floral Daily SKU Analysis",
     subtitle:
@@ -331,6 +335,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     category: "DA",
+    homepageSection: "supporting",
     topLabel: "AI REPORTING SAAS",
     title: "Sumryze - AI-Powered SEO Reporting Dashboard",
     subtitle:

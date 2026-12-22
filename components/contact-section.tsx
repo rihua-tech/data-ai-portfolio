@@ -1,26 +1,20 @@
 import { Github, Linkedin, Mail } from "lucide-react"
 import { Section } from "@/components/Section"
+import { CopyEmail } from "@/components/copy-email"
 import { Button } from "@/components/ui/button"
+import { EMAIL_HREF } from "@/lib/contact"
 
-const EMAIL_ADDRESS = "rihuavan@gmail.com"
-const EMAIL_SUBJECT = "Data Scientist Opportunity"
-const EMAIL_HREF = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`
 const LINKEDIN_URL = "https://www.linkedin.com/in/rihua/"
 
 export function ContactSection() {
   return (
-    <Section id="contact" title="Contact" className="py-8 text-left md:py-10">
-      <p className="mb-6 max-w-prose text-pretty text-body-foreground">
-        I’m open to Data Scientist and Applied AI Engineer opportunities. If my background and
-        projects align with your team’s needs, I’d be happy to connect.
+    <Section id="contact" title="Contact">
+      <p className="lead-text mb-7 text-balance">
+        Have a question about one of my projects or an opportunity to discuss? I’d be happy to hear from you.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button asChild variant="outline" size="lg">
-          <a
-            href={EMAIL_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <Button asChild size="lg">
+          <a href={EMAIL_HREF}>
             <Mail className="size-4" />
             Email me
           </a>
@@ -46,6 +40,7 @@ export function ContactSection() {
           </a>
         </Button>
       </div>
+      <CopyEmail />
     </Section>
   )
 }
